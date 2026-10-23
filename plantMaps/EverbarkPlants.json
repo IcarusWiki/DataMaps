@@ -31339,24 +31339,24 @@
 				"article": "Coffee Beans"
 			},
 			{
-				"x": 0.0,
-				"y": -0.06,
+				"x": -0.87,
+				"y": -0.01,
 				"id": "Coffee-247",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 20",
 				"article": "Coffee Beans"
 			},
 			{
-				"x": 0.0,
-				"y": 0.0,
+				"x": -0.5,
+				"y": 0.1,
 				"id": "Coffee-248",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 20",
 				"article": "Coffee Beans"
 			},
 			{
-				"x": 0.0,
-				"y": 0.0,
+				"x": -0.08,
+				"y": -0.13,
 				"id": "Coffee-249",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 20",
@@ -31371,17 +31371,33 @@
 				"article": "Coffee Beans"
 			},
 			{
-				"x": 0.0,
-				"y": 0.0,
+				"x": 0.27,
+				"y": 0.1,
 				"id": "Coffee-251",
 				"name": "Coffee Beans",
-				"description": "Amount of Coffee Beans: 7",
+				"description": "Amount of Coffee Beans: 20",
+				"article": "Coffee Beans"
+			},
+			{
+				"x": 0.76,
+				"y": 0.02,
+				"id": "Coffee-252",
+				"name": "Coffee Beans",
+				"description": "Amount of Coffee Beans: 20",
+				"article": "Coffee Beans"
+			},
+			{
+				"x": 1.0,
+				"y": -0.03,
+				"id": "Coffee-253",
+				"name": "Coffee Beans",
+				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
 			},
 			{
 				"x": 377.27,
 				"y": 34197.09,
-				"id": "Coffee-252",
+				"id": "Coffee-254",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31389,7 +31405,7 @@
 			{
 				"x": 1802.31,
 				"y": 81107.78,
-				"id": "Coffee-253",
+				"id": "Coffee-255",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31397,7 +31413,7 @@
 			{
 				"x": 1875.38,
 				"y": 1101.55,
-				"id": "Coffee-254",
+				"id": "Coffee-256",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31405,7 +31421,7 @@
 			{
 				"x": 2220.95,
 				"y": 2124.12,
-				"id": "Coffee-255",
+				"id": "Coffee-257",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31413,7 +31429,7 @@
 			{
 				"x": 2293.31,
 				"y": 25096.7,
-				"id": "Coffee-256",
+				"id": "Coffee-258",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31421,7 +31437,7 @@
 			{
 				"x": 2314.36,
 				"y": 82238.19,
-				"id": "Coffee-257",
+				"id": "Coffee-259",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31429,7 +31445,7 @@
 			{
 				"x": 2374.04,
 				"y": 15187.42,
-				"id": "Coffee-258",
+				"id": "Coffee-260",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31437,7 +31453,7 @@
 			{
 				"x": 2573.37,
 				"y": 77591.87,
-				"id": "Coffee-259",
+				"id": "Coffee-261",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31445,7 +31461,7 @@
 			{
 				"x": 2658.61,
 				"y": 86567.58,
-				"id": "Coffee-260",
+				"id": "Coffee-262",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31453,7 +31469,7 @@
 			{
 				"x": 2715.86,
 				"y": 6588.74,
-				"id": "Coffee-261",
+				"id": "Coffee-263",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31461,7 +31477,7 @@
 			{
 				"x": 3159.84,
 				"y": 30992.3,
-				"id": "Coffee-262",
+				"id": "Coffee-264",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31469,7 +31485,7 @@
 			{
 				"x": 3731.55,
 				"y": 77663.54,
-				"id": "Coffee-263",
+				"id": "Coffee-265",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31477,7 +31493,7 @@
 			{
 				"x": 4087.76,
 				"y": 78417.19,
-				"id": "Coffee-264",
+				"id": "Coffee-266",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31485,7 +31501,7 @@
 			{
 				"x": 4218.67,
 				"y": 16300.37,
-				"id": "Coffee-265",
+				"id": "Coffee-267",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31493,7 +31509,7 @@
 			{
 				"x": 4253.44,
 				"y": 26247.64,
-				"id": "Coffee-266",
+				"id": "Coffee-268",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31501,7 +31517,7 @@
 			{
 				"x": 5199.09,
 				"y": 32840.26,
-				"id": "Coffee-267",
+				"id": "Coffee-269",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31509,7 +31525,7 @@
 			{
 				"x": 6115.55,
 				"y": 25446.97,
-				"id": "Coffee-268",
+				"id": "Coffee-270",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31517,7 +31533,7 @@
 			{
 				"x": 6154.03,
 				"y": 15362.26,
-				"id": "Coffee-269",
+				"id": "Coffee-271",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31525,7 +31541,7 @@
 			{
 				"x": 6543.76,
 				"y": 92593.98,
-				"id": "Coffee-270",
+				"id": "Coffee-272",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31533,7 +31549,7 @@
 			{
 				"x": 6716.77,
 				"y": 87974.37,
-				"id": "Coffee-271",
+				"id": "Coffee-273",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31541,7 +31557,7 @@
 			{
 				"x": 6746.04,
 				"y": 8024.78,
-				"id": "Coffee-272",
+				"id": "Coffee-274",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31549,7 +31565,7 @@
 			{
 				"x": 8297.64,
 				"y": 56669.61,
-				"id": "Coffee-273",
+				"id": "Coffee-275",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31557,7 +31573,7 @@
 			{
 				"x": 8312.4,
 				"y": 76584.43,
-				"id": "Coffee-274",
+				"id": "Coffee-276",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31565,7 +31581,7 @@
 			{
 				"x": 8356.61,
 				"y": 66527.44,
-				"id": "Coffee-275",
+				"id": "Coffee-277",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31573,7 +31589,7 @@
 			{
 				"x": 9940.36,
 				"y": 447.64,
-				"id": "Coffee-276",
+				"id": "Coffee-278",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31581,7 +31597,7 @@
 			{
 				"x": 11785.04,
 				"y": 31110.69,
-				"id": "Coffee-277",
+				"id": "Coffee-279",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31589,7 +31605,7 @@
 			{
 				"x": 12117.02,
 				"y": 84027.95,
-				"id": "Coffee-278",
+				"id": "Coffee-280",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31597,7 +31613,7 @@
 			{
 				"x": 12126.53,
 				"y": 44034.06,
-				"id": "Coffee-279",
+				"id": "Coffee-281",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31605,7 +31621,7 @@
 			{
 				"x": 12279.61,
 				"y": 32191.1,
-				"id": "Coffee-280",
+				"id": "Coffee-282",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31613,7 +31629,7 @@
 			{
 				"x": 12341.95,
 				"y": 95112.02,
-				"id": "Coffee-281",
+				"id": "Coffee-283",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31621,7 +31637,7 @@
 			{
 				"x": 12346.83,
 				"y": 55144.81,
-				"id": "Coffee-282",
+				"id": "Coffee-284",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31629,7 +31645,7 @@
 			{
 				"x": 12444.23,
 				"y": 70870.27,
-				"id": "Coffee-283",
+				"id": "Coffee-285",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31637,7 +31653,7 @@
 			{
 				"x": 12682.75,
 				"y": 36495.02,
-				"id": "Coffee-284",
+				"id": "Coffee-286",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31645,7 +31661,7 @@
 			{
 				"x": 12774.38,
 				"y": 75075.39,
-				"id": "Coffee-285",
+				"id": "Coffee-287",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31653,7 +31669,7 @@
 			{
 				"x": 12846.23,
 				"y": 15160.7,
-				"id": "Coffee-286",
+				"id": "Coffee-288",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31661,7 +31677,7 @@
 			{
 				"x": 14122.21,
 				"y": 25684.29,
-				"id": "Coffee-287",
+				"id": "Coffee-289",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31669,7 +31685,7 @@
 			{
 				"x": 14243.66,
 				"y": 56240.68,
-				"id": "Coffee-288",
+				"id": "Coffee-290",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31677,7 +31693,7 @@
 			{
 				"x": 14279.85,
 				"y": 71097.54,
-				"id": "Coffee-289",
+				"id": "Coffee-291",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31685,7 +31701,7 @@
 			{
 				"x": 14425.92,
 				"y": 10323.71,
-				"id": "Coffee-290",
+				"id": "Coffee-292",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31693,7 +31709,7 @@
 			{
 				"x": 15371.12,
 				"y": 27174.81,
-				"id": "Coffee-291",
+				"id": "Coffee-293",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31701,7 +31717,7 @@
 			{
 				"x": 15890.24,
 				"y": 26158.71,
-				"id": "Coffee-292",
+				"id": "Coffee-294",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31709,7 +31725,7 @@
 			{
 				"x": 15921.11,
 				"y": 74855.84,
-				"id": "Coffee-293",
+				"id": "Coffee-295",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31717,7 +31733,7 @@
 			{
 				"x": 15933.48,
 				"y": 14856.01,
-				"id": "Coffee-294",
+				"id": "Coffee-296",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31725,7 +31741,7 @@
 			{
 				"x": 16105.3,
 				"y": 95401.09,
-				"id": "Coffee-295",
+				"id": "Coffee-297",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31733,7 +31749,7 @@
 			{
 				"x": 16201.03,
 				"y": 55408.9,
-				"id": "Coffee-296",
+				"id": "Coffee-298",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31741,7 +31757,7 @@
 			{
 				"x": 16300.98,
 				"y": 23656.08,
-				"id": "Coffee-297",
+				"id": "Coffee-299",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31749,7 +31765,7 @@
 			{
 				"x": 16483.69,
 				"y": 62525.86,
-				"id": "Coffee-298",
+				"id": "Coffee-300",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31757,7 +31773,7 @@
 			{
 				"x": 16792.23,
 				"y": 37980.57,
-				"id": "Coffee-299",
+				"id": "Coffee-301",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31765,7 +31781,7 @@
 			{
 				"x": 17909.14,
 				"y": 22263.49,
-				"id": "Coffee-300",
+				"id": "Coffee-302",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31773,7 +31789,7 @@
 			{
 				"x": 20333.61,
 				"y": 64111.21,
-				"id": "Coffee-301",
+				"id": "Coffee-303",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31781,7 +31797,7 @@
 			{
 				"x": 21829.87,
 				"y": 71083.0,
-				"id": "Coffee-302",
+				"id": "Coffee-304",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31789,7 +31805,7 @@
 			{
 				"x": 22120.09,
 				"y": 94090.52,
-				"id": "Coffee-303",
+				"id": "Coffee-305",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31797,7 +31813,7 @@
 			{
 				"x": 22126.94,
 				"y": 14054.53,
-				"id": "Coffee-304",
+				"id": "Coffee-306",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31805,7 +31821,7 @@
 			{
 				"x": 22222.06,
 				"y": 72200.34,
-				"id": "Coffee-305",
+				"id": "Coffee-307",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31813,7 +31829,7 @@
 			{
 				"x": 22726.54,
 				"y": 76541.85,
-				"id": "Coffee-306",
+				"id": "Coffee-308",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31821,7 +31837,7 @@
 			{
 				"x": 22771.93,
 				"y": 85053.43,
-				"id": "Coffee-307",
+				"id": "Coffee-309",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31829,7 +31845,7 @@
 			{
 				"x": 22819.57,
 				"y": 25010.01,
-				"id": "Coffee-308",
+				"id": "Coffee-310",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31837,7 +31853,7 @@
 			{
 				"x": 23215.35,
 				"y": 60911.4,
-				"id": "Coffee-309",
+				"id": "Coffee-311",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31845,7 +31861,7 @@
 			{
 				"x": 24007.99,
 				"y": 51626.91,
-				"id": "Coffee-310",
+				"id": "Coffee-312",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31853,7 +31869,7 @@
 			{
 				"x": 24174.0,
 				"y": 55756.93,
-				"id": "Coffee-311",
+				"id": "Coffee-313",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31861,7 +31877,7 @@
 			{
 				"x": 24213.58,
 				"y": 5667.44,
-				"id": "Coffee-312",
+				"id": "Coffee-314",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31869,7 +31885,7 @@
 			{
 				"x": 24317.11,
 				"y": 80701.18,
-				"id": "Coffee-313",
+				"id": "Coffee-315",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 2",
 				"article": "Coffee Beans"
@@ -31877,7 +31893,7 @@
 			{
 				"x": 24387.53,
 				"y": 20755.24,
-				"id": "Coffee-314",
+				"id": "Coffee-316",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 2",
 				"article": "Coffee Beans"
@@ -31885,7 +31901,7 @@
 			{
 				"x": 25385.68,
 				"y": 57134.75,
-				"id": "Coffee-315",
+				"id": "Coffee-317",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31893,7 +31909,7 @@
 			{
 				"x": 25426.88,
 				"y": 7136.21,
-				"id": "Coffee-316",
+				"id": "Coffee-318",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31901,7 +31917,7 @@
 			{
 				"x": 25804.16,
 				"y": 6120.7,
-				"id": "Coffee-317",
+				"id": "Coffee-319",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31909,7 +31925,7 @@
 			{
 				"x": 25940.39,
 				"y": 84936.56,
-				"id": "Coffee-318",
+				"id": "Coffee-320",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31917,7 +31933,7 @@
 			{
 				"x": 25987.67,
 				"y": 24870.99,
-				"id": "Coffee-319",
+				"id": "Coffee-321",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31925,7 +31941,7 @@
 			{
 				"x": 26344.7,
 				"y": 53572.64,
-				"id": "Coffee-320",
+				"id": "Coffee-322",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31933,7 +31949,7 @@
 			{
 				"x": 26375.38,
 				"y": 3554.6,
-				"id": "Coffee-321",
+				"id": "Coffee-323",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31941,7 +31957,7 @@
 			{
 				"x": 26452.78,
 				"y": 42571.65,
-				"id": "Coffee-322",
+				"id": "Coffee-324",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31949,7 +31965,7 @@
 			{
 				"x": 26513.08,
 				"y": 32617.61,
-				"id": "Coffee-323",
+				"id": "Coffee-325",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31957,7 +31973,7 @@
 			{
 				"x": 26805.94,
 				"y": 77992.34,
-				"id": "Coffee-324",
+				"id": "Coffee-326",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31965,7 +31981,7 @@
 			{
 				"x": 27894.53,
 				"y": 2341.76,
-				"id": "Coffee-325",
+				"id": "Coffee-327",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31973,7 +31989,7 @@
 			{
 				"x": 27899.03,
 				"y": 52258.72,
-				"id": "Coffee-326",
+				"id": "Coffee-328",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31981,7 +31997,7 @@
 			{
 				"x": 29969.96,
 				"y": 70449.46,
-				"id": "Coffee-327",
+				"id": "Coffee-329",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31989,7 +32005,7 @@
 			{
 				"x": 30341.96,
 				"y": 4116.77,
-				"id": "Coffee-328",
+				"id": "Coffee-330",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -31997,7 +32013,7 @@
 			{
 				"x": 32084.36,
 				"y": 23992.67,
-				"id": "Coffee-329",
+				"id": "Coffee-331",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32005,7 +32021,7 @@
 			{
 				"x": 32348.9,
 				"y": 85124.62,
-				"id": "Coffee-330",
+				"id": "Coffee-332",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32013,7 +32029,7 @@
 			{
 				"x": 32434.65,
 				"y": 60871.14,
-				"id": "Coffee-331",
+				"id": "Coffee-333",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32021,7 +32037,7 @@
 			{
 				"x": 32657.4,
 				"y": 37646.62,
-				"id": "Coffee-332",
+				"id": "Coffee-334",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32029,7 +32045,7 @@
 			{
 				"x": 32756.14,
 				"y": 94148.51,
-				"id": "Coffee-333",
+				"id": "Coffee-335",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32037,7 +32053,7 @@
 			{
 				"x": 32793.51,
 				"y": 65064.18,
-				"id": "Coffee-334",
+				"id": "Coffee-336",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32045,7 +32061,7 @@
 			{
 				"x": 33162.78,
 				"y": 917.07,
-				"id": "Coffee-335",
+				"id": "Coffee-337",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32053,7 +32069,7 @@
 			{
 				"x": 33171.79,
 				"y": 10906.79,
-				"id": "Coffee-336",
+				"id": "Coffee-338",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32061,7 +32077,7 @@
 			{
 				"x": 34095.58,
 				"y": 38393.77,
-				"id": "Coffee-337",
+				"id": "Coffee-339",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32069,7 +32085,7 @@
 			{
 				"x": 34123.59,
 				"y": 45697.07,
-				"id": "Coffee-338",
+				"id": "Coffee-340",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32077,7 +32093,7 @@
 			{
 				"x": 34194.99,
 				"y": 55795.03,
-				"id": "Coffee-339",
+				"id": "Coffee-341",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32085,7 +32101,7 @@
 			{
 				"x": 34213.41,
 				"y": 86254.49,
-				"id": "Coffee-340",
+				"id": "Coffee-342",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32093,7 +32109,7 @@
 			{
 				"x": 34355.24,
 				"y": 60729.6,
-				"id": "Coffee-341",
+				"id": "Coffee-343",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 2",
 				"article": "Coffee Beans"
@@ -32101,7 +32117,7 @@
 			{
 				"x": 35159.4,
 				"y": 12790.02,
-				"id": "Coffee-342",
+				"id": "Coffee-344",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32109,7 +32125,7 @@
 			{
 				"x": 35181.39,
 				"y": 2829.14,
-				"id": "Coffee-343",
+				"id": "Coffee-345",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32117,7 +32133,7 @@
 			{
 				"x": 35379.36,
 				"y": 57096.81,
-				"id": "Coffee-344",
+				"id": "Coffee-346",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32125,7 +32141,7 @@
 			{
 				"x": 35398.41,
 				"y": 47145.25,
-				"id": "Coffee-345",
+				"id": "Coffee-347",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32133,7 +32149,7 @@
 			{
 				"x": 35835.93,
 				"y": 46118.72,
-				"id": "Coffee-346",
+				"id": "Coffee-348",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32141,7 +32157,7 @@
 			{
 				"x": 35851.01,
 				"y": 56121.81,
-				"id": "Coffee-347",
+				"id": "Coffee-349",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32149,7 +32165,7 @@
 			{
 				"x": 35956.59,
 				"y": 64975.11,
-				"id": "Coffee-348",
+				"id": "Coffee-350",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32157,7 +32173,7 @@
 			{
 				"x": 36159.94,
 				"y": 85421.68,
-				"id": "Coffee-349",
+				"id": "Coffee-351",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32165,7 +32181,7 @@
 			{
 				"x": 36379.5,
 				"y": 53617.82,
-				"id": "Coffee-350",
+				"id": "Coffee-352",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32173,7 +32189,7 @@
 			{
 				"x": 36698.95,
 				"y": 92653.94,
-				"id": "Coffee-351",
+				"id": "Coffee-353",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 2",
 				"article": "Coffee Beans"
@@ -32181,7 +32197,7 @@
 			{
 				"x": 37210.3,
 				"y": 99612.91,
-				"id": "Coffee-352",
+				"id": "Coffee-354",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32189,7 +32205,7 @@
 			{
 				"x": 37888.25,
 				"y": 52264.25,
-				"id": "Coffee-353",
+				"id": "Coffee-355",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32197,7 +32213,7 @@
 			{
 				"x": 39968.21,
 				"y": 90373.99,
-				"id": "Coffee-354",
+				"id": "Coffee-356",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32205,7 +32221,7 @@
 			{
 				"x": 42200.54,
 				"y": 12165.74,
-				"id": "Coffee-355",
+				"id": "Coffee-357",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32213,7 +32229,7 @@
 			{
 				"x": 42330.75,
 				"y": 65141.14,
-				"id": "Coffee-356",
+				"id": "Coffee-358",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32221,7 +32237,7 @@
 			{
 				"x": 42557.85,
 				"y": 87642.08,
-				"id": "Coffee-357",
+				"id": "Coffee-359",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32229,7 +32245,7 @@
 			{
 				"x": 42644.66,
 				"y": 46509.45,
-				"id": "Coffee-358",
+				"id": "Coffee-360",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32237,7 +32253,7 @@
 			{
 				"x": 42658.47,
 				"y": 16507.64,
-				"id": "Coffee-359",
+				"id": "Coffee-361",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32245,7 +32261,7 @@
 			{
 				"x": 43722.02,
 				"y": 87608.99,
-				"id": "Coffee-360",
+				"id": "Coffee-362",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32253,7 +32269,7 @@
 			{
 				"x": 44020.71,
 				"y": 71505.3,
-				"id": "Coffee-361",
+				"id": "Coffee-363",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32261,7 +32277,7 @@
 			{
 				"x": 44137.08,
 				"y": 88389.31,
-				"id": "Coffee-362",
+				"id": "Coffee-364",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32269,7 +32285,7 @@
 			{
 				"x": 44202.3,
 				"y": 66241.49,
-				"id": "Coffee-363",
+				"id": "Coffee-365",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32277,7 +32293,7 @@
 			{
 				"x": 44212.98,
 				"y": 36254.89,
-				"id": "Coffee-364",
+				"id": "Coffee-366",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32285,7 +32301,7 @@
 			{
 				"x": 44366.62,
 				"y": 50718.65,
-				"id": "Coffee-365",
+				"id": "Coffee-367",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 2",
 				"article": "Coffee Beans"
@@ -32293,7 +32309,7 @@
 			{
 				"x": 45186.06,
 				"y": 22822.24,
-				"id": "Coffee-366",
+				"id": "Coffee-368",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32301,7 +32317,7 @@
 			{
 				"x": 45927.01,
 				"y": 54856.29,
-				"id": "Coffee-367",
+				"id": "Coffee-369",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32309,7 +32325,7 @@
 			{
 				"x": 46199.59,
 				"y": 65373.8,
-				"id": "Coffee-368",
+				"id": "Coffee-370",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32317,7 +32333,7 @@
 			{
 				"x": 46212.46,
 				"y": 35408.58,
-				"id": "Coffee-369",
+				"id": "Coffee-371",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32325,7 +32341,7 @@
 			{
 				"x": 46434.04,
 				"y": 2520.27,
-				"id": "Coffee-370",
+				"id": "Coffee-372",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32333,7 +32349,7 @@
 			{
 				"x": 46761.82,
 				"y": 48069.79,
-				"id": "Coffee-371",
+				"id": "Coffee-373",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32341,7 +32357,7 @@
 			{
 				"x": 49945.41,
 				"y": 60453.51,
-				"id": "Coffee-372",
+				"id": "Coffee-374",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32349,7 +32365,7 @@
 			{
 				"x": 50317.61,
 				"y": 74102.04,
-				"id": "Coffee-373",
+				"id": "Coffee-375",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32357,7 +32373,7 @@
 			{
 				"x": 52102.81,
 				"y": 54005.03,
-				"id": "Coffee-374",
+				"id": "Coffee-376",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32365,7 +32381,7 @@
 			{
 				"x": 52378.33,
 				"y": 5188.46,
-				"id": "Coffee-375",
+				"id": "Coffee-377",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32373,7 +32389,7 @@
 			{
 				"x": 52599.66,
 				"y": 47639.48,
-				"id": "Coffee-376",
+				"id": "Coffee-378",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32381,7 +32397,7 @@
 			{
 				"x": 53170.73,
 				"y": 70910.61,
-				"id": "Coffee-377",
+				"id": "Coffee-379",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32389,7 +32405,7 @@
 			{
 				"x": 53791.68,
 				"y": 47656.81,
-				"id": "Coffee-378",
+				"id": "Coffee-380",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32397,7 +32413,7 @@
 			{
 				"x": 54108.74,
 				"y": 48432.11,
-				"id": "Coffee-379",
+				"id": "Coffee-381",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32405,7 +32421,7 @@
 			{
 				"x": 54116.6,
 				"y": 95635.39,
-				"id": "Coffee-380",
+				"id": "Coffee-382",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32413,7 +32429,7 @@
 			{
 				"x": 54213.73,
 				"y": 6234.08,
-				"id": "Coffee-381",
+				"id": "Coffee-383",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32421,7 +32437,7 @@
 			{
 				"x": 54370.51,
 				"y": 30692.03,
-				"id": "Coffee-382",
+				"id": "Coffee-384",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 2",
 				"article": "Coffee Beans"
@@ -32429,7 +32445,7 @@
 			{
 				"x": 55451.45,
 				"y": 97119.15,
-				"id": "Coffee-383",
+				"id": "Coffee-385",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32437,7 +32453,7 @@
 			{
 				"x": 55908.77,
 				"y": 96157.3,
-				"id": "Coffee-384",
+				"id": "Coffee-386",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32445,7 +32461,7 @@
 			{
 				"x": 55927.77,
 				"y": 34900.55,
-				"id": "Coffee-385",
+				"id": "Coffee-387",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32453,7 +32469,7 @@
 			{
 				"x": 56134.21,
 				"y": 5388.51,
-				"id": "Coffee-386",
+				"id": "Coffee-388",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32461,7 +32477,7 @@
 			{
 				"x": 56299.73,
 				"y": 93530.9,
-				"id": "Coffee-387",
+				"id": "Coffee-389",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32469,7 +32485,7 @@
 			{
 				"x": 56461.23,
 				"y": 82521.3,
-				"id": "Coffee-388",
+				"id": "Coffee-390",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32477,7 +32493,7 @@
 			{
 				"x": 56506.36,
 				"y": 12590.03,
-				"id": "Coffee-389",
+				"id": "Coffee-391",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32485,7 +32501,7 @@
 			{
 				"x": 56723.88,
 				"y": 27981.96,
-				"id": "Coffee-390",
+				"id": "Coffee-392",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32493,7 +32509,7 @@
 			{
 				"x": 57869.22,
 				"y": 92270.48,
-				"id": "Coffee-391",
+				"id": "Coffee-393",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32501,7 +32517,7 @@
 			{
 				"x": 58237.17,
 				"y": 46547.15,
-				"id": "Coffee-392",
+				"id": "Coffee-394",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32509,7 +32525,7 @@
 			{
 				"x": 60011.71,
 				"y": 10418.26,
-				"id": "Coffee-393",
+				"id": "Coffee-395",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32517,7 +32533,7 @@
 			{
 				"x": 60269.86,
 				"y": 34104.98,
-				"id": "Coffee-394",
+				"id": "Coffee-396",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32525,7 +32541,7 @@
 			{
 				"x": 60280.02,
 				"y": 54077.9,
-				"id": "Coffee-395",
+				"id": "Coffee-397",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32533,7 +32549,7 @@
 			{
 				"x": 62107.21,
 				"y": 3982.12,
-				"id": "Coffee-396",
+				"id": "Coffee-398",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32541,7 +32557,7 @@
 			{
 				"x": 62740.3,
 				"y": 84155.46,
-				"id": "Coffee-397",
+				"id": "Coffee-399",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32549,7 +32565,7 @@
 			{
 				"x": 62743.36,
 				"y": 24167.77,
-				"id": "Coffee-398",
+				"id": "Coffee-400",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32557,7 +32573,7 @@
 			{
 				"x": 62765.29,
 				"y": 64137.94,
-				"id": "Coffee-399",
+				"id": "Coffee-401",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32565,7 +32581,7 @@
 			{
 				"x": 63163.37,
 				"y": 51018.58,
-				"id": "Coffee-400",
+				"id": "Coffee-402",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32573,7 +32589,7 @@
 			{
 				"x": 63190.16,
 				"y": 90955.34,
-				"id": "Coffee-401",
+				"id": "Coffee-403",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32581,7 +32597,7 @@
 			{
 				"x": 63195.82,
 				"y": 30991.66,
-				"id": "Coffee-402",
+				"id": "Coffee-404",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32589,7 +32605,7 @@
 			{
 				"x": 63276.68,
 				"y": 40939.15,
-				"id": "Coffee-403",
+				"id": "Coffee-405",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32597,7 +32613,7 @@
 			{
 				"x": 65178.84,
 				"y": 92832.29,
-				"id": "Coffee-404",
+				"id": "Coffee-406",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32605,7 +32621,7 @@
 			{
 				"x": 65191.08,
 				"y": 42853.08,
-				"id": "Coffee-405",
+				"id": "Coffee-407",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32613,7 +32629,7 @@
 			{
 				"x": 65216.72,
 				"y": 52797.52,
-				"id": "Coffee-406",
+				"id": "Coffee-408",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32621,7 +32637,7 @@
 			{
 				"x": 66470.98,
 				"y": 72511.76,
-				"id": "Coffee-407",
+				"id": "Coffee-409",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32629,7 +32645,7 @@
 			{
 				"x": 66681.65,
 				"y": 62663.94,
-				"id": "Coffee-408",
+				"id": "Coffee-410",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 2",
 				"article": "Coffee Beans"
@@ -32637,7 +32653,7 @@
 			{
 				"x": 66717.6,
 				"y": 82691.07,
-				"id": "Coffee-409",
+				"id": "Coffee-411",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 2",
 				"article": "Coffee Beans"
@@ -32645,7 +32661,7 @@
 			{
 				"x": 67117.77,
 				"y": 29571.64,
-				"id": "Coffee-410",
+				"id": "Coffee-412",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32653,7 +32669,7 @@
 			{
 				"x": 67186.5,
 				"y": 69630.59,
-				"id": "Coffee-411",
+				"id": "Coffee-413",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32661,7 +32677,7 @@
 			{
 				"x": 67217.37,
 				"y": 89656.41,
-				"id": "Coffee-412",
+				"id": "Coffee-414",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32669,7 +32685,7 @@
 			{
 				"x": 69943.95,
 				"y": 40390.57,
-				"id": "Coffee-413",
+				"id": "Coffee-415",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32677,7 +32693,7 @@
 			{
 				"x": 70304.38,
 				"y": 54098.0,
-				"id": "Coffee-414",
+				"id": "Coffee-416",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32685,7 +32701,7 @@
 			{
 				"x": 70335.63,
 				"y": 64117.22,
-				"id": "Coffee-415",
+				"id": "Coffee-417",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32693,7 +32709,7 @@
 			{
 				"x": 71776.55,
 				"y": 31107.26,
-				"id": "Coffee-416",
+				"id": "Coffee-418",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32701,7 +32717,7 @@
 			{
 				"x": 72187.82,
 				"y": 32152.12,
-				"id": "Coffee-417",
+				"id": "Coffee-419",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32709,7 +32725,7 @@
 			{
 				"x": 72545.87,
 				"y": 17598.0,
-				"id": "Coffee-418",
+				"id": "Coffee-420",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32717,7 +32733,7 @@
 			{
 				"x": 72691.79,
 				"y": 36587.12,
-				"id": "Coffee-419",
+				"id": "Coffee-421",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32725,7 +32741,7 @@
 			{
 				"x": 72836.21,
 				"y": 4188.39,
-				"id": "Coffee-420",
+				"id": "Coffee-422",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32733,7 +32749,7 @@
 			{
 				"x": 73181.3,
 				"y": 60881.21,
-				"id": "Coffee-421",
+				"id": "Coffee-423",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32741,7 +32757,7 @@
 			{
 				"x": 73289.09,
 				"y": 50955.63,
-				"id": "Coffee-422",
+				"id": "Coffee-424",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32749,7 +32765,7 @@
 			{
 				"x": 73721.72,
 				"y": 17600.49,
-				"id": "Coffee-423",
+				"id": "Coffee-425",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32757,7 +32773,7 @@
 			{
 				"x": 74135.42,
 				"y": 18391.06,
-				"id": "Coffee-424",
+				"id": "Coffee-426",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32765,7 +32781,7 @@
 			{
 				"x": 74267.86,
 				"y": 76312.14,
-				"id": "Coffee-425",
+				"id": "Coffee-427",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32773,7 +32789,7 @@
 			{
 				"x": 76535.07,
 				"y": 92652.55,
-				"id": "Coffee-426",
+				"id": "Coffee-428",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32781,7 +32797,7 @@
 			{
 				"x": 76688.82,
 				"y": 2722.29,
-				"id": "Coffee-427",
+				"id": "Coffee-429",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 2",
 				"article": "Coffee Beans"
@@ -32789,7 +32805,7 @@
 			{
 				"x": 76731.5,
 				"y": 37954.41,
-				"id": "Coffee-428",
+				"id": "Coffee-430",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32797,7 +32813,7 @@
 			{
 				"x": 77210.18,
 				"y": 9609.61,
-				"id": "Coffee-429",
+				"id": "Coffee-431",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32805,7 +32821,7 @@
 			{
 				"x": 78246.68,
 				"y": 16640.65,
-				"id": "Coffee-430",
+				"id": "Coffee-432",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32813,7 +32829,7 @@
 			{
 				"x": 79965.51,
 				"y": 20484.29,
-				"id": "Coffee-431",
+				"id": "Coffee-433",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32821,7 +32837,7 @@
 			{
 				"x": 82108.05,
 				"y": 74023.48,
-				"id": "Coffee-432",
+				"id": "Coffee-434",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
@@ -32829,7 +32845,7 @@
 			{
 				"x": 82126.95,
 				"y": 83990.45,
-				"id": "Coffee-433",
+				"id": "Coffee-435",
 				"name": "Coffee Beans",
 				"description": "Amount of Coffee Beans: 1",
 				"article": "Coffee Beans"
