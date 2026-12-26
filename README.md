@@ -62,6 +62,18 @@ python wikiScripts/publish_map_data.py --dry-run
 ```
 
 `build_local.py` needs `tools/Ue4Export/Ue4Export.exe` and a checkout of `IcarusWiki/Data` next to this repo. It only reads the game folder.
-Don't edit `generated/` or `plantMaps/` by hand.
+Don't edit `generated/` by hand.
 
-`plantMaps/` holds the older plant maps, which had to be copied to the wiki by hand.
+## How plants are read
+
+- A map consists of a main level, heightmap levels, generated levels and developer levels, listed in `D_WorldData.json`. Plants are in all
+  of them, so all must be exported.
+- Most plants are foliage. `D_FLODDescriptions.json` tells which foliage is a harvestable plant, and `PLANT_GROUPS` in
+  `map_plants_common.py` maps that to a plant group. `MANUAL_FOLIAGE_GROUPS` holds the exceptions.
+- Foliage positions are either in the exported JSON or only in the binary `.uexp` file. The script reads both. Tomato crops are single
+  meshes instead of foliage.
+- Nearby plants become one marker, with at most 20 plants each. The distance depends on the map's size.
+- "Unmapped plant-like foliage" in the log is harvestable foliage without a group, for example bushes that only give fiber.
+
+The plants of all other outposts, such as Tecton and Everbark, are read too, but not published. To add one, give it an entry under `maps`
+in `config.json`, and create its map page on the wiki first.

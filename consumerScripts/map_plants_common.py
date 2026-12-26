@@ -24,7 +24,6 @@ AUTO_CLUSTER_TARGET_PIXELS = 16.0
 AUTO_CLUSTER_MIN_THRESHOLD = 800.0
 AUTO_CLUSTER_MAX_THRESHOLD = 3200.0
 DEFAULT_MAX_CLUSTER_COUNT = 20
-DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parents[1] / "plantMaps"
 
 INCLUDED_WORLD_IDS = {
     "Terrain_016",
@@ -45,15 +44,6 @@ INCLUDED_WORLD_IDS = {
     "Outpost_DEV",
 }
 
-BACKGROUND_IMAGE_OVERRIDES = {
-    "Olympus": "Map_Olympus.png",
-    "Prometheus": "Map_Prometheus.png",
-    "Styx": "Terrain_017.jpg",
-    "Holdfast": "Map_Holdfast_Outpost.png",
-    "Arcwood": "Map_Arcwood_Outpost.png",
-    "Iceholm": "Map_Iceholm_Outpost.png"
-}
-
 
 @dataclass(frozen=True)
 class PlantGroupMeta:
@@ -68,9 +58,7 @@ class PlantGroupMeta:
 class WorldConfig:
     world_id: str
     display_name: str
-    output_stem: str
     bounds: tuple[float, float, float, float]
-    background_image: str
     package_refs: tuple[str, ...]
 
 
@@ -307,11 +295,6 @@ def fail(message: str) -> None:
 def parse_nsloctext(value: str) -> str:
     match = re.search(r'NSLOCTEXT\([^,]+,\s*"[^"]+",\s*"([^"]+)"\)', value)
     return match.group(1) if match else value
-
-
-def normalize_output_stem(name: str) -> str:
-    stem = re.sub(r"[^A-Za-z0-9]+", "", name)
-    return stem or "World"
 
 
 def _load_json(path: Path) -> dict:
@@ -572,12 +555,7 @@ def load_world_configs(data_root: str | Path, selected_world_ids: list[str] | No
             WorldConfig(
                 world_id=world_id,
                 display_name=display_name,
-                output_stem=normalize_output_stem(display_name),
                 bounds=_extract_bounds(row),
-                background_image=BACKGROUND_IMAGE_OVERRIDES.get(
-                    display_name,
-                    f"MAP {display_name}.jpg",
-                ),
                 package_refs=tuple(package_refs),
             )
         )
@@ -1042,98 +1020,16 @@ def cluster_positions(
 def cluster_world(
     world: WorldConfig,
     grouped: dict[str, list[tuple[float, float, float]]],
-    threshold: float | None = None,
-    max_cluster_count: int = DEFAULT_MAX_CLUSTER_COUNT,
 ) -> dict[str, list[tuple[float, float, int]]]:
     """Group a map's plant positions into markers. For plants placed as single meshes, a repeated position counts once."""
     clustered: dict[str, list[tuple[float, float, int]]] = {}
     for group_id, positions in sorted(grouped.items()):
         if group_id in STATIC_MESH_GROUPS.values():
             positions = dedupe_exact_positions(positions)
-        clusters = cluster_positions(
-            list(positions),
-            *world.bounds,
-            threshold=threshold,
-            max_cluster_count=max_cluster_count,
-        )
+        clusters = cluster_positions(list(positions), *world.bounds)
         if clusters:
             clustered[group_id] = clusters
     return clustered
-
-
-def build_datamaps_json(
-    world: WorldConfig,
-    clustered: dict[str, list[tuple[float, float, int]]],
-) -> dict:
-    min_x, min_y, max_x, max_y = world.bounds
-    output: dict = {
-        "$schema": "https://icarus.wiki.gg/extensions/DataMaps/schemas/v17.3.json",
-        "crs": {
-            "order": "xy",
-            "topLeft": [min_x, min_y],
-            "bottomRight": [max_x, max_y],
-        },
-        "backgrounds": [
-            {
-                "name": world.display_name,
-                "associatedLayer": None,
-                "image": world.background_image,
-                "overlays": [
-                    {
-                        "name": "Grid",
-                        "image": "MAP Grid 4096.png",
-                        "at": [[min_x, min_y], [max_x, max_y]],
-                    }
-                ],
-            }
-        ],
-        "settings": {
-            "enableSearch": True,
-            "showCoordinates": True,
-        },
-    }
-
-    groups: dict[str, dict] = {}
-    for group_id in sorted(clustered):
-        meta = PLANT_GROUPS.get(group_id)
-        if not meta:
-            continue
-        groups[group_id] = {
-            "name": meta.display_name,
-            "size": list(meta.size),
-            "icon": meta.icon,
-        }
-    output["groups"] = groups
-
-    markers: dict[str, list[dict]] = {}
-    for group_id in sorted(clustered):
-        meta = PLANT_GROUPS.get(group_id)
-        if not meta or group_id not in groups:
-            continue
-        article = meta.article or meta.display_name
-        group_markers: list[dict] = []
-        for index, (center_x, center_y, count) in enumerate(clustered[group_id], start=1):
-            group_markers.append(
-                {
-                    "x": round(center_x, 2),
-                    "y": round(center_y, 2),
-                    "id": f"{group_id}-{index}",
-                    "name": meta.display_name,
-                    "description": f"Amount of {meta.display_name}: {count}",
-                    "article": article,
-                }
-            )
-        markers[group_id] = group_markers
-    output["markers"] = markers
-    return output
-
-
-def write_datamaps_json(path: str | Path, data: dict) -> None:
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="\n") as handle:
-        json.dump(data, handle, indent="\t", ensure_ascii=False)
-        handle.write("\n")
 
 
 def dedupe_exact_positions(

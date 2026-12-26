@@ -115,7 +115,7 @@ def test_file_is_plain_json_with_one_marker_per_line(tmp_path):
 
 
 WORLDS = [
-    WorldConfig(entry["world"], name, name, BOUNDS, "", ()) for name, entry in CONFIG["maps"].items()
+    WorldConfig(entry["world"], name, BOUNDS, ()) for name, entry in CONFIG["maps"].items()
 ]
 
 

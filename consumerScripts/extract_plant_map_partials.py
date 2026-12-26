@@ -5,7 +5,7 @@ Processor script for extracting raw plant positions from a single pak.
 Runs inside the Data workflow's per-pak processor environment. For the current
 pak, it exports all known map packages that are present, extracts raw plant
 positions for every supported world/outpost, and writes one partial JSON file
-that is later merged into the final `plantMaps/*Plants.json` outputs.
+that build_map_data.py later turns into the maps in `generated/`.
 
 Environment variables (set by process_single_pak.py):
   ICARUS_PAK_FILE       - Path to the original .pak file
