@@ -1,6 +1,7 @@
 {
   "$schema": "https://icarus.wiki.gg/extensions/DataMaps/schemas/v17.3.json",
   "$fragment": true,
+  "custom": {"note": "Auto-generated from game data by https://github.com/IcarusWiki/DataMaps. Do not edit: changes here are overwritten. Add your own markers and settings on the map page that includes this page."},
   "groups": {
     "DOVs": {"name": "Deep Ore Veins", "size": [30, 30], "icon": "Icon deep-mining.png"},
     "HighYieldDOVs": {"name": "High-Yield Deep Ore Veins", "size": [30, 30], "icon": "Icon deep-mining.png"},

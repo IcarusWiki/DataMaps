@@ -16,7 +16,7 @@ The maps' background, settings, caves and other hand-made markers live on the wi
 
 | Page | Edited by |
 |---|---|
-| `Map:<Name>/Data`, `Map:<Name>/Plants/Data` | Only the bot. If a person edits one, publishing stops and names them. |
+| `Map:<Name>/Data`, `Map:<Name>/Plants/Data` | Only the bot. It overwrites edits made by hand; each page has a note that says so. |
 | `Map:<Name>`, `Map:<Name>/Plants` | Editors. These pages include the data page with `"include": ["Map:<Name>/Data"]`. |
 
 Settings on the map page win over the data page. To rename a group or change its icon, add only that setting there:
@@ -45,8 +45,6 @@ Nothing is published if one check fails. The run lists the reasons:
 - **A group would lose more than 5% and more than 2 markers, or disappear.** For resources, a marker also counts as lost if its ID
   changes or it moves more than 1,000 units. Compare the commit in `generated/` with the game. If the loss
   is real, start the workflow by hand with `dry_run` off and `allow_large_change` on. If not, a pak was probably read wrongly.
-- **A person edited a data page.** Move their change to the map page or to `config.json`, then undo the edit on the data page.
-  Publishing goes on once the page holds the bot's last version again.
 - **An ID is used twice, a page is too large, or a page is missing.** The message names it.
 
 If a run fails while saving, start it again. It saves the remaining pages and clears all map caches.

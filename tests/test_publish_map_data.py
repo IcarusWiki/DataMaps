@@ -27,8 +27,8 @@ def live(content, user=BOT, revid=7):
     return {"text": json.dumps(content), "user": user, "revid": revid, "timestamp": "2026-12-26T00:00:00Z"}
 
 
-def problems(new, old=None, map_page=None, bot=BOT, allow=False):
-    return find_problems(TITLE, new, old, map_page or live({"markers": {}}, "Editor"), bot, allow)
+def problems(new, old=None, map_page=None, allow=False):
+    return find_problems(TITLE, new, old, map_page or live({"markers": {}}, "Editor"), allow)
 
 
 @pytest.mark.parametrize("before, after, stops", [
@@ -62,22 +62,13 @@ def test_plant_ids_and_positions_may_change():
     new = data(Tea=100)
     for marker in new["markers"]["Tea"]:
         marker["id"] = f"Tea-{101 - marker['x']}"
-    assert find_problems("Map:Styx/Plants/Data", new, live(data(Tea=100)), live({"markers": {}}), BOT, False) == []
+    assert find_problems("Map:Styx/Plants/Data", new, live(data(Tea=100)), live({"markers": {}}), False) == []
 
 
 def test_allow_large_change_skips_only_the_loss_limit():
-    new, old = data(DOVs=1), data(DOVs=100)
-    assert problems(new, live(old), allow=True) == []
-    assert len(problems(new, live(old, "Pat"), allow=True)) == 1
-
-
-def test_person_edited_the_data_page():
-    found = problems(data(DOVs=1), live(data(DOVs=1), "Pat Example"))
-    assert len(found) == 1 and TITLE in found[0] and "Pat Example" in found[0]
-
-
-def test_bot_name_with_underscore_is_the_same_account():
-    assert problems(data(DOVs=1), live(data(DOVs=1), "Icarus Bot"), bot="Icarus_Bot") == []
+    own = live({"include": [TITLE], "markers": {"Mine": [{"id": "DOVs-1", "x": 0, "y": 0}]}}, "Editor")
+    assert problems(data(DOVs=1), live(data(DOVs=100)), allow=True) == []
+    assert len(problems(data(DOVs=1), live(data(DOVs=100)), own, allow=True)) == 1
 
 
 def test_bot_password_name():
@@ -105,11 +96,6 @@ def test_page_over_3_5_mb_stops():
     new["markers"]["DOVs"][0]["description"] = "ä" * 1_800_000  # 3.6 MB in UTF-8
     found = problems(new, allow=True)
     assert len(found) == 1 and "3.6 MB" in found[0]
-
-
-def test_unreadable_live_page_stops():
-    found = problems(data(DOVs=1), {**live({}), "text": "{broken"})
-    assert len(found) == 1 and "JSON" in found[0]
 
 
 class FakeWiki:
@@ -167,21 +153,46 @@ def test_new_page_is_created(site):
 
 def test_one_problem_saves_nothing(site, capsys):
     targets, wiki = site
-    wiki[targets[-1][1]] = live(data(DOVs=3), "Pat")
+    wiki[targets[-1][1]] = live(data(DOVs=100))
     client = FakeWiki(wiki)
     assert run(client, targets) == 1
     assert client.saved() == [] and not any(entry[0] == "purge" for entry in client.log)
     assert "::error::" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("undone", [True, False])
-def test_edit_that_was_undone_does_not_block(site, undone):
+@pytest.mark.parametrize("edited", [json.dumps(data(DOVs=100, Mine=5)), json.dumps(data()), "{broken"])
+def test_edit_by_a_person_is_overwritten(site, capsys, edited):
+    """Also if the person added markers: removing those isn't a loss."""
     targets, wiki = site
-    wiki["Map:Styx/Data"] = live(data(DOVs=2), "Pat", revid=9)
-    wiki["Map:Styx/Data", BOT] = live(data(DOVs=2 if undone else 1), revid=7)
+    wiki["Map:Styx/Data"] = {**live({}, "Pat Example", revid=9), "text": edited}
+    wiki["Map:Styx/Data", BOT] = live(data(DOVs=3), revid=7)
     client = FakeWiki(wiki)
-    assert run(client, targets) == (0 if undone else 1)
-    assert (("save", "Map:Styx/Data", 9) in client.log) == undone
+    assert run(client, targets) == 0
+    assert ("save", "Map:Styx/Data", 9) in client.log and json.loads(wiki["Map:Styx/Data"]["text"]) == data(DOVs=3)
+    warning = next(line for line in capsys.readouterr().out.splitlines() if line.startswith("::warning::"))
+    assert "Map:Styx/Data" in warning and "Pat Example" in warning
+
+
+def test_loss_is_still_found_after_an_edit_by_a_person(site):
+    targets, wiki = site
+    wiki["Map:Styx/Data"] = live(data(DOVs=3), "Pat", revid=9)
+    wiki["Map:Styx/Data", BOT] = live(data(DOVs=100), revid=7)
+    client = FakeWiki(wiki)
+    assert run(client, targets) == 1 and client.saved() == []
+
+
+def test_page_that_only_people_edited_is_overwritten(site):
+    targets, wiki = site
+    wiki["Map:Styx/Data"] = live(data(DOVs=100), "Pat", revid=9)
+    client = FakeWiki(wiki)
+    assert run(client, targets) == 0 and ("save", "Map:Styx/Data", 9) in client.log
+
+
+def test_bot_name_with_underscore_is_the_same_account(site, capsys):
+    targets, wiki = site
+    wiki["Map:Styx/Data"] = live(data(DOVs=3), "Icarus Bot")
+    assert run(FakeWiki(wiki), targets, dry_run=True, bot="Icarus_Bot") == 0
+    assert "::warning::" not in capsys.readouterr().out
 
 
 def test_missing_map_page_stops(site):

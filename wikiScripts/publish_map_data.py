@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Publish generated/*.json to the wiki's map data pages (Map:<Name>/Data and Map:<Name>/Plants/Data).
 
+The files in this repo are the true version: edits made on the data pages by hand are overwritten.
 All pages are checked before the first one is saved. If a check fails, nothing is published.
 Afterwards the caches of the maps and of the articles that show them are cleared, on every run, because an earlier run
 may have stopped halfway.
@@ -51,13 +52,12 @@ def _page_text(page: dict) -> str:
     return json.dumps(page, indent="\t", ensure_ascii=False)
 
 
-def _is_undone_edit(client, title: str, live: dict, bot: str) -> bool:
-    """True if a person edited the page, but it holds the bot's last version again."""
-    last = client.page(title, user=bot)
+def _read(page: dict | None) -> dict | None:
+    """Return a page's data, or None if there is none or it isn't valid JSON."""
     try:
-        return last is not None and json.loads(last["text"]) == json.loads(live["text"])
+        return json.loads(page["text"]) if page else None
     except json.JSONDecodeError:
-        return False
+        return None
 
 
 def _count_lost(old: list[dict], new: list[dict], stable_ids: bool) -> int:
@@ -71,27 +71,21 @@ def _count_lost(old: list[dict], new: list[dict], stable_ids: bool) -> int:
 
 
 def find_problems(
-    title: str, new: dict, live: dict | None, map_page: dict, bot: str | None, allow_large_change: bool,
+    title: str, new: dict, before: dict | None, map_page: dict, allow_large_change: bool,
 ) -> list[str]:
-    """Return the reasons why the page must not be published. `live` is the data page, or None if it doesn't exist."""
+    """Return the reasons why the page must not be published. `before` is the bot's last version, or None."""
     problems = []
     size = len(_page_text(new).encode("utf-8"))
     if size > MAX_BYTES:
         problems.append(f"{title} has {size / 1e6:.1f} MB, more than {MAX_BYTES / 1e6} MB")
 
-    if live is not None:
-        if bot is not None and _title(live["user"]) != _title(bot):
-            problems.append(f"{title} was last edited by {live['user']}, not by the bot. See what they changed first.")
-        try:
-            old_markers = json.loads(live["text"]).get("markers", {})
-        except json.JSONDecodeError as exc:
-            return [*problems, f"{title} on the wiki is not valid JSON: {exc}"]
-        for group, markers in {} if allow_large_change else old_markers.items():
-            new_markers = new["markers"].get(group, [])
-            before, after = len(markers), len(new_markers)
-            lost = _count_lost(markers, new_markers, stable_ids=not title.endswith("/Plants/Data"))
-            if before and (after == 0 or (lost > LOSS_COUNT and lost > before * LOSS_SHARE)):
-                problems.append(f"{title}: {group} would go from {before} to {after} markers; {lost} old ones are gone, renamed or moved far")
+    old_markers = {} if allow_large_change else (_read(before) or {}).get("markers", {})
+    for group, markers in old_markers.items():
+        new_markers = new["markers"].get(group, [])
+        count, after = len(markers), len(new_markers)
+        lost = _count_lost(markers, new_markers, stable_ids=not title.endswith("/Plants/Data"))
+        if count and (after == 0 or (lost > LOSS_COUNT and lost > count * LOSS_SHARE)):
+            problems.append(f"{title}: {group} would go from {count} to {after} markers; {lost} old ones are gone, renamed or moved far")
 
     try:
         shown = json.loads(map_page["text"])
@@ -119,16 +113,19 @@ def publish(
         if map_page is None:
             problems.append(f"{map_title} does not exist")
             continue
-        if live and bot and _title(live["user"]) != _title(bot) and _is_undone_edit(client, title, live, bot):
-            live = {**live, "user": bot}
-        found = find_problems(title, new, live, map_page, bot, allow_large_change)
+        before = live
+        if live and bot and _title(live["user"]) != _title(bot):
+            before = client.page(title, user=bot)  # markers that a person added or removed don't count as a loss
+            if _read(live) != new:
+                print(f"::warning::{title} was last edited by {live['user']}. Publishing overwrites that edit (revision {live['revid']}).")
+        found = find_problems(title, new, before, map_page, allow_large_change)
         problems += found
         count = sum(map(len, new["markers"].values()))
         if found:
             state = "PROBLEM"
         elif live is None:
             state = "new page"
-        elif json.loads(live["text"]) == new:
+        elif _read(live) == new:
             state = "unchanged"
         else:
             state = "changed"
@@ -168,7 +165,7 @@ def main() -> int:
         print("::error::WIKIGG_USERNAME and WIKIGG_APP_PASSWORD must be set")
         return 1
     if args.dry_run and not username:
-        print("No account given, so the dry run can't check who edited the data pages last.")
+        print("No account given, so the dry run can't tell which data pages were edited by hand.")
     try:
         return publish(
             WikiClient(username, password), pages(load_config()), args.summary,

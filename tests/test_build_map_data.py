@@ -23,7 +23,8 @@ IDS = {"Vein1": "DOV-1", "Vein2": "DOV-2", "Vein10": "DOV-10", "TestVein": "DOV-
 def test_resource_fragment():
     page = resource_fragment("Olympus", ITEMS, IDS, CONFIG)
     assert page["$fragment"] is True
-    assert list(page) == ["$schema", "$fragment", "groups", "markers"]
+    assert list(page) == ["$schema", "$fragment", "custom", "groups", "markers"]
+    assert "Do not edit" in page["custom"]["note"]
     assert page["groups"]["DOVs"] == {"name": "Deep Ore Veins", "size": [30, 30], "icon": "Icon deep-mining.png"}
     assert page["markers"]["DOVs"][0] == {
         "x": -260444.45, "y": -106392.79, "id": "DOV-1", "name": "Vein #1",

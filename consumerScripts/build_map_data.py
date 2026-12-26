@@ -27,11 +27,15 @@ from marker_ids import assign_ids
 from resource_objects import group_of, load_config, load_resource_partials
 
 ROOT = Path(__file__).resolve().parents[1]
+NOTE = (  # map pages can't hold comments; the wiki accepts any text under "custom" and doesn't show it on the map
+    "Auto-generated from game data by https://github.com/IcarusWiki/DataMaps. Do not edit: changes here are overwritten. "
+    "Add your own markers and settings on the map page that includes this page."
+)
 REMOVED_MARKER_DISTANCE = 500.0  # a marker moves a little when a plant is added near it
 
 
 def _page(groups: dict, markers: dict, config: dict) -> dict:
-    return {"$schema": config["schema"], "$fragment": True, "groups": groups, "markers": markers}
+    return {"$schema": config["schema"], "$fragment": True, "custom": {"note": NOTE}, "groups": groups, "markers": markers}
 
 
 def _by_number(marker: dict) -> tuple:
@@ -148,7 +152,7 @@ def write_fragment(path: Path, fragment: dict) -> None:
     markers = rows(
         [f"{dump(name)}: [\n{rows([dump(marker) for marker in group], '      ')}\n    ]"
          for name, group in fragment["markers"].items()], "    ")
-    head = rows([f"{dump(key)}: {dump(value)}" for key, value in fragment.items() if key.startswith("$")], "  ")
+    head = rows([f"{dump(key)}: {dump(value)}" for key, value in fragment.items() if key not in ("groups", "markers")], "  ")
     text = f'{{\n{head},\n  "groups": {{\n{groups}\n  }},\n  "markers": {{\n{markers}\n  }}\n}}\n'
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
