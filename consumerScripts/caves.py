@@ -63,6 +63,17 @@ def read_template(export: dict) -> dict:
     }
 
 
+def cave_templates_of(exports: dict[str, list[dict]]) -> dict[str, dict]:
+    """Read all templates of a pak. One that can't be read is only marked, because perhaps no cave uses it."""
+    templates = {}
+    for name, export in exports.items():
+        try:
+            templates[name] = read_template(export[0])
+        except (AttributeError, IndexError, KeyError, TypeError) as exc:
+            templates[name] = {"error": f"{type(exc).__name__}: {exc}"}
+    return templates
+
+
 def entrance_position(cave: dict, template: dict) -> tuple[float, float]:
     """Return where the cave's entrance is on the map. The template's place is relative to the cave, which can be turned and tilted."""
     pitch, yaw, roll = (math.radians(angle) for angle in cave["rotation"])
@@ -148,6 +159,18 @@ def load_cave_partials(folder: Path) -> tuple[dict[str, dict[str, list[dict]]], 
     return worlds, templates
 
 
+def _check_templates(used: dict[str, dict]) -> None:
+    """Notice if the game renamed its worms or ore nodes. The caves would silently show none."""
+    without_nodes = sorted(name for name, template in used.items() if not template["nodes"])
+    for what, missing in (
+        ("ore nodes", len(without_nodes) == len(used)), ("worms", not any(template["worms"][1] for template in used.values())),
+    ):
+        if used and missing:
+            raise ValueError(f"No cave has {what}. Did the game rename them? See ORE_NODE_PREFIX and WORM_CLASS in caves.py.")
+    if without_nodes:
+        print(f"::warning::Caves of these types have no ore nodes, or nodes of a new kind: {', '.join(without_nodes)}. See ORE_NODE_PREFIX in caves.py.")
+
+
 def _warn_about_unknown_nodes(templates: list[dict], ore_lists: dict[str, dict[str, int]], settings: dict) -> None:
     for node_type in sorted({node_type for template in templates for node_type in template["nodes"]}):
         if _shares(node_type, ore_lists, settings) is None:
@@ -174,18 +197,23 @@ def cave_items(
             raise ValueError(f"No caves read from these levels of {name}: {', '.join(sorted(missing))}. Is their pak missing?")
         found = items[entry["world"]] = []
         for level, level_caves in levels.items():
-            color = level.rsplit("_", 1)[-1]
+            color = re.search(r"_Developer_([A-Za-z])", level)
+            if level_caves and not color:
+                raise ValueError(f"The level {level} has caves, but no color in its name for their IDs")
             for cave in level_caves:
                 template = templates.get(cave["template"])
                 if template is None:
                     raise ValueError(f"{cave['object']} uses the template {cave['template']}, which was not found. Is its pak missing?")
+                if "error" in template:
+                    raise ValueError(f"{cave['object']} uses the template {cave['template']}, which could not be read ({template['error']})")
                 if template["entrance"] is None:
                     raise ValueError(f"{cave['object']} uses the template {cave['template']}, which has no entrance")
                 used[cave["template"]] = template
                 x, y = entrance_position(cave, template)
                 found.append({
                     "object": cave["object"], "group": group, "x": x, "y": y, "spawn": None,
-                    "id_prefix": f"{color[0].upper()}-", "text": cave_text(template, ore_lists, config["caves"]),
+                    "id_prefix": f"{color[1].upper()}-", "text": cave_text(template, ore_lists, config["caves"]),
                 })
+    _check_templates(used)
     _warn_about_unknown_nodes(list(used.values()), ore_lists, config["caves"])
     return items

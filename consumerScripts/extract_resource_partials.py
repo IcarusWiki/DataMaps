@@ -14,7 +14,7 @@ import os
 import tempfile
 from pathlib import Path
 
-from caves import read_caves, read_template
+from caves import cave_templates_of, read_caves
 from map_plants_common import (
     developer_levels,
     exported_json_path,
@@ -116,10 +116,8 @@ def main() -> None:
                     level = ref.rsplit("/", 1)[-1]
                     caves[world_id][level] = read_caves(exports_of(ref), classes_of(ref), level)
                 print(f"[resources] {world_id}: {sum(map(len, caves[world_id].values()))} caves in {len(refs)} levels of {pak_name}")
-            found = {}
-            for ref in templates:
-                found[ref.rsplit("/", 1)[-1]] = read_template(exports_of(ref)[0])
-        except (ValueError, KeyError, IndexError) as exc:
+            found = cave_templates_of({ref.rsplit("/", 1)[-1]: exports_of(ref) for ref in templates})
+        except (ValueError, KeyError) as exc:
             fail(f"{ref}: {type(exc).__name__}: {exc}")
 
     if resources:

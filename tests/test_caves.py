@@ -5,7 +5,7 @@ import pytest
 from conftest import EXAMPLE_CONFIG
 
 from caves import (
-    cave_items, cave_text, entrance_position, load_cave_partials, load_ore_lists, read_caves, read_template,
+    cave_items, cave_templates_of, cave_text, entrance_position, load_cave_partials, load_ore_lists, read_caves, read_template,
 )
 from map_plants_common import WorldConfig
 from resource_objects import load_config
@@ -223,7 +223,7 @@ def test_missing_level_stops():
 
 
 def test_level_without_caves_is_fine():
-    assert len(items({LEVELS[0]: [cave(LEVELS[0])], LEVELS[1]: []}, {"CAVE_A": template({})})["Terrain_017"]) == 1
+    assert len(items({LEVELS[0]: [cave(LEVELS[0])], LEVELS[1]: []}, {"CAVE_A": template({VOLCANIC: 1})})["Terrain_017"]) == 1
 
 
 @pytest.mark.parametrize("templates, message", [
@@ -272,3 +272,48 @@ def test_two_paks_with_the_same_part_stop(tmp_path, worlds, templates, message):
         write_partial(tmp_path, pak, worlds, templates)
     with pytest.raises(ValueError, match=message):
         load_cave_partials(tmp_path)
+
+
+def test_renamed_worms_or_nodes_stop():
+    levels = {LEVELS[0]: [cave(LEVELS[0]), cave(LEVELS[0], "Cave_1", "CAVE_B")], LEVELS[1]: []}
+    with pytest.raises(ValueError, match="worms"):
+        items(levels, {"CAVE_A": template({VOLCANIC: 1}, (0, 0)), "CAVE_B": template({VOLCANIC: 1}, (0, 0))})
+    with pytest.raises(ValueError, match="ore nodes"):
+        items(levels, {"CAVE_A": template({}), "CAVE_B": template({})})
+
+
+def test_single_cave_type_without_nodes_gives_a_warning(capsys):
+    levels = {LEVELS[0]: [cave(LEVELS[0]), cave(LEVELS[0], "Cave_1", "CAVE_B")], LEVELS[1]: []}
+    items(levels, {"CAVE_A": template({VOLCANIC: 1}), "CAVE_B": template({}, (0, 0))})
+    out = capsys.readouterr().out
+    assert out.count("::warning::") == 1 and "CAVE_B" in out and "CAVE_A" not in out
+
+
+@pytest.mark.parametrize("odd", [
+    [{"Properties": {"Entrances": [{}]}}], [{"Properties": {"Foliage": [{"FoliageType": None}]}}], [],
+])
+def test_odd_template_stops_only_if_a_cave_uses_it(odd):
+    good = [{"Properties": {
+        "Entrances": [{"Transform": {"Translation": vector(1.0, 2.0, 3.0)}}],
+        "CaveActorSpawnMap": [spawn("BP_CRE_CaveWorm", 1, 2)], "Foliage": [foliage(VOLCANIC, 1)],
+    }}]
+    templates = cave_templates_of({"CAVE_A": good, "CAVE_ODD": odd})
+    levels = {LEVELS[0]: [cave(LEVELS[0])], LEVELS[1]: []}
+    assert len(items(levels, templates)["Terrain_017"]) == 1
+    levels[LEVELS[1]] = [cave(LEVELS[1], template="CAVE_ODD")]
+    with pytest.raises(ValueError, match="T017_Developer_Blue/Cave_0.*CAVE_ODD.*could not be read"):
+        items(levels, templates)
+
+
+def test_id_letter_comes_from_the_color():
+    level = "T017_Developer_Red_2"
+    world = WorldConfig("Terrain_017", "Styx", STYX.bounds, (f"/Game/Maps/Styx/Sublevels/Developer/{level}",))
+    [found] = cave_items({"Terrain_017": {level: [cave(level)]}}, {"CAVE_A": template({VOLCANIC: 1})}, [world], ORE_LISTS, CONFIG)["Terrain_017"]
+    assert found["id_prefix"] == "R-"
+
+
+def test_level_without_color_stops():
+    level = "T017_Caves"
+    with pytest.raises(ValueError, match="T017_Caves"):
+        cave_items({"Terrain_017": {level: [cave(level)]}}, {"CAVE_A": template({VOLCANIC: 1})},
+                   [WorldConfig("Terrain_017", "Styx", STYX.bounds, ())], ORE_LISTS, CONFIG)
