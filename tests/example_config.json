@@ -127,7 +127,38 @@
       "text": "Place a [[Pump Jack]] on top of an Oil Geyser to extract Oil.",
       "wikitext": true,
       "article": "Crude Oil"
+    },
+    "Caves": {
+      "caves": true,
+      "name": "Caves",
+      "size": 40,
+      "icon": "Icon caves.png",
+      "id_prefix": "",
+      "marker_name": "{id}",
+      "text": "",
+      "wikitext": true,
+      "article": "Caves"
     }
+  },
+  "caves": {
+    "ore_lists": {
+      "BPHV_Foilage_Conifer_Cave_1": "Conifer_Caves_1",
+      "BPHV_Foilage_Lava_Cave_1": "Conifer_Caves_1",
+      "BPHV_Foilage_Pro_Swamp_Cave_1": "Conifer_Caves_1",
+      "BPHV_Foilage_Arctic_Cave_1": "Arctic_Caves_1",
+      "BPHV_Foilage_Desert_Cave_1": "Desert_Caves_1",
+      "BPHV_Foilage_Pro_Volcanic_Cave_2": "Prometheus_Volcanic_Caves",
+      "BPHV_Foilage_Pro_Grasslands_Cave_2": "Prometheus_Grasslands_Caves",
+      "BPHV_Foilage_Pro_Artic_Cave_2": "Prometheus_Arctic_Caves",
+      "BPHV_Foilage_Pro_Swamp_Cave_2": "Prometheus_Swamp_Caves",
+      "BPHV_Foilage_Elysium_Volcanic_Caves": "Elysium_Volcanic_Caves",
+      "BPHV_Foilage_Elysium_Arctic_Caves": "Elysium_Arctic_Caves",
+      "BPHV_Foilage_Elysium_Tundra_Caves": "Elysium_Tundra_Caves",
+      "BPHV_Foilage_Elysium_Desert_Caves": "Elysium_Desert_Caves",
+      "BPHV_Foilage_Underwater": "Underwater"
+    },
+    "underwater_nodes": ["BPHV_Foilage_Underwater"],
+    "ore_names": { "Metal": "iron", "Bauxite": "aluminium" }
   },
   "ignored_classes": ["BP_MetaDeposit_Uranium_C"],
   "without_plants_on_big_maps": ["Aloe", "Cactus", "ConiferFlower", "PalmBush"],

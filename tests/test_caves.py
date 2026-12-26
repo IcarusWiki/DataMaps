@@ -1,6 +1,11 @@
+import json
+
 import pytest
 
-from caves import read_caves, read_template
+from conftest import EXAMPLE_CONFIG
+
+from caves import cave_text, entrance_position, load_ore_lists, read_caves, read_template
+from resource_objects import load_config
 
 PREFAB = "BP_CavePrefab_C"
 
@@ -94,3 +99,92 @@ def test_reads_a_template():
 
 def test_empty_template():
     assert read_template({}) == {"entrance": None, "worms": [0, 0], "deep_ores": 0, "nodes": {}}
+
+
+SETTINGS = load_config(EXAMPLE_CONFIG)["caves"]
+ORE_LISTS = {
+    "Prometheus_Volcanic_Caves": {
+        "Metal": 25, "Coal": 10, "Copper": 5, "Gold": 20, "Bauxite": 20, "Platinum": 15, "Titanium": 15},
+    "Prometheus_Grasslands_Caves": {"Metal": 1},
+    "Elysium_Tundra_Caves": {"Copper": 3, "Metal": 1},
+    "Underwater": {"Limestone": 25},
+}
+VOLCANIC, GRASS = "BPHV_Foilage_Pro_Volcanic_Cave_2", "BPHV_Foilage_Pro_Grasslands_Cave_2"
+TUNDRA, UNDERWATER = "BPHV_Foilage_Elysium_Tundra_Caves", "BPHV_Foilage_Underwater"
+
+
+def template(nodes, worms=(4, 10), deep_ores=2):
+    return {"entrance": [0.0, 0.0, 0.0], "worms": list(worms), "deep_ores": deep_ores, "nodes": nodes}
+
+
+@pytest.mark.parametrize("rotation, scale, expected", [
+    ([0, 0, 0], [1, 1, 1], (1100, 2050)),
+    ([0, 90, 0], [1, 1, 1], (950, 2100)),
+    ([90, 0, 0], [1, 1, 1], (1000, 2050)),
+    ([0, 0, 90], [1, 1, 1], (1100, 2000)),
+    ([0, 0, 0], [2, 1, 1], (1200, 2050)),
+])
+def test_entrance_position(rotation, scale, expected):
+    cave = {"location": [1000, 2000, 0], "rotation": rotation, "scale": scale}
+    assert entrance_position(cave, {"entrance": [100, 50, 0]}) == pytest.approx(expected)
+
+
+def test_height_of_the_entrance_counts_in_a_tilted_cave():
+    cave = {"location": [0, 0, 0], "rotation": [90, 0, 0], "scale": [1, 1, 1]}
+    assert entrance_position(cave, {"entrance": [0, 0, 10]}) == pytest.approx((-10, 0))
+    cave["rotation"] = [0, 0, 90]
+    assert entrance_position(cave, {"entrance": [0, 0, 10]}) == pytest.approx((0, 10))
+
+
+def test_text_of_a_cave():
+    assert cave_text(template({VOLCANIC: 87}), ORE_LISTS, SETTINGS) == (
+        "<ul><li>Ore nodes: 87</li><li>Worms: 4-10</li><li>Deep ores: 2</li><li>Chance per node: iron 23%, gold 18%, "
+        "aluminium 18%, platinum 14%, titanium 14%, coal 9%, copper 5%</li></ul>"
+    )
+
+
+@pytest.mark.parametrize("worms, shown", [((0, 0), "none"), ((1, 1), "1"), ((0, 2), "0-2")])
+def test_worms(worms, shown):
+    assert f"<li>Worms: {shown}</li>" in cave_text(template({VOLCANIC: 1}, worms), ORE_LISTS, SETTINGS)
+
+
+def test_underwater_nodes():
+    assert cave_text(template({UNDERWATER: 24, TUNDRA: 85}), ORE_LISTS, SETTINGS) == (
+        "<ul><li>Ore nodes: 85</li><li>Worms: 4-10</li><li>Deep ores: 2</li><li>Chance per node: copper 75%, iron 25%</li>"
+        "<li>Underwater nodes: 24 (limestone 100%)</li></ul>"
+    )
+
+
+@pytest.mark.parametrize("node, lists", [("BPHV_New", ORE_LISTS), (VOLCANIC, {}), (VOLCANIC, {"Prometheus_Volcanic_Caves": {}})])
+def test_unknown_type_or_list_leaves_out_the_chances(node, lists):
+    text = cave_text(template({node: 7}), lists, SETTINGS)
+    assert text == "<ul><li>Ore nodes: 7</li><li>Worms: 4-10</li><li>Deep ores: 2</li></ul>"
+
+
+def test_one_unknown_type_among_others_leaves_out_the_chances():
+    assert "Chance" not in cave_text(template({VOLCANIC: 5, "BPHV_New": 7}), ORE_LISTS, SETTINGS)
+
+
+def test_underwater_nodes_without_list():
+    assert "<li>Underwater nodes: 24</li>" in cave_text(template({UNDERWATER: 24}), {}, SETTINGS)
+
+
+def test_small_and_zero_weights():
+    lists = {"Prometheus_Volcanic_Caves": {"Metal": 999, "Lithium": 1, "Gold": 0}}
+    assert "Chance per node: iron 100%, lithium under 1%</li>" in cave_text(template({VOLCANIC: 1}), lists, SETTINGS)
+
+
+def test_two_lists_in_one_cave():
+    text = cave_text(template({GRASS: 10, TUNDRA: 30}), ORE_LISTS, SETTINGS)  # 10 iron, and 30 with 3/4 copper
+    assert "<li>Ore nodes: 40</li>" in text and "Chance per node: copper 56%, iron 44%</li>" in text
+
+
+def test_ore_lists_of_the_game(tmp_path):
+    def key(name):
+        return f'(RowName="{name}",DataTableName="D_VoxelSetupData")'
+
+    path = tmp_path / "InGameFiles" / "World" / "D_VoxelDistributionRegion.json"
+    path.parent.mkdir(parents=True)
+    weights = {key("Metal_Dense"): 5, key("Ruby_Ore_Normal"): 1, key("Metal_Normal"): 20}
+    path.write_text(json.dumps({"Rows": [{"Name": "Caves", "VoxelDistribution": weights}, {"Name": "Empty"}]}), encoding="utf-8")
+    assert load_ore_lists(tmp_path) == {"Caves": {"Metal": 25, "Ruby": 1}, "Empty": {}}

@@ -74,9 +74,10 @@ def load_config(path: Path = CONFIG_PATH) -> dict:
         for name, entry in config.get(section, {}).items():
             missing += [f"{section}.{name}.{key}" for key in keys if key not in entry]
     missing += [
-        f"groups.{name}.class or nodes" for name, group in config.get("groups", {}).items()
-        if ("class" in group) == ("nodes" in group)
+        f"groups.{name}.(exactly one of class, nodes, caves)" for name, group in config.get("groups", {}).items()
+        if sum(kind in group for kind in ("class", "nodes", "caves")) != 1
     ]
+    missing += [f"caves.{key}" for key in ("ore_lists", "underwater_nodes", "ore_names") if key not in config.get("caves", {})]
     if missing:
         raise ValueError(f"{path} lacks: {', '.join(missing)}")
     return config

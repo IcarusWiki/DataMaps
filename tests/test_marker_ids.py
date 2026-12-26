@@ -90,5 +90,5 @@ def test_seed_matches_a_slightly_moved_vein_of_the_same_group_only():
 
 
 def test_seed_retires_wiki_ids_without_object():
-    entry, left = seed_ids([item("A", x=5000.0)], {"DOVs": [marker("DOV-33")], "Caves": [marker("A-1")]}, CONFIG)
+    entry, left = seed_ids([item("A", x=5000.0)], {"DOVs": [marker("DOV-33")], "Animals": [marker("A-1")]}, CONFIG)
     assert entry == {"ids": {"A": "DOV-34"}, "retired": ["DOV-33"]} and left == ["DOV-33"]

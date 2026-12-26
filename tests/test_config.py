@@ -54,3 +54,22 @@ def test_missing_setting_stops(tmp_path):
     path.write_text(json.dumps(broken), encoding="utf-8")
     with pytest.raises(ValueError, match="Oil.*icon"):
         load_config(path)
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda config: config["groups"]["Caves"].update({"class": "BP_X_C"}), "Caves.*one of"),
+    (lambda config: config["groups"]["Oil"].pop("class"), "Oil.*one of"),
+    (lambda config: config["caves"].pop("ore_lists"), "caves.ore_lists"),
+    (lambda config: config.pop("caves"), "caves"),
+])
+def test_cave_settings_are_checked(tmp_path, change, message):
+    broken = json.loads(json.dumps(EXAMPLE))
+    change(broken)
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(broken), encoding="utf-8")
+    with pytest.raises(ValueError, match=message):
+        load_config(path)
+
+
+def test_underwater_nodes_have_an_ore_list():
+    assert set(CONFIG["caves"]["underwater_nodes"]) <= set(CONFIG["caves"]["ore_lists"])
