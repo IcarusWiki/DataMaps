@@ -5,6 +5,7 @@ import urllib.error
 import pytest
 
 import wiki_api
+from conftest import EXAMPLE_CONFIG
 from publish_map_data import account_name, find_problems, pages, publish
 from resource_objects import load_config
 from wiki_api import WikiClient, WikiError, WikiReader
@@ -44,6 +45,24 @@ def test_loss_limit(before, after, stops):
     assert bool(found) == stops
     if stops:
         assert all(part in found[0] for part in (TITLE, "DOVs", str(before), str(after)))
+
+
+@pytest.mark.parametrize("change", [{"id": "New-{n}"}, {"x": 90000}])
+def test_same_number_of_other_markers_stops(change):
+    """Lost IDs break links, and far moves mean the positions were read wrongly."""
+    new = data(DOVs=100)
+    for marker in new["markers"]["DOVs"][:6]:
+        marker.update({key: value.format(n=marker["x"]) if key == "id" else value for key, value in change.items()})
+    found = problems(new, live(data(DOVs=100)))
+    assert len(found) == 1 and "DOVs" in found[0] and "6" in found[0]
+    assert problems(new, live(data(DOVs=100)), allow=True) == []
+
+
+def test_plant_ids_and_positions_may_change():
+    new = data(Tea=100)
+    for marker in new["markers"]["Tea"]:
+        marker["id"] = f"Tea-{101 - marker['x']}"
+    assert find_problems("Map:Styx/Plants/Data", new, live(data(Tea=100)), live({"markers": {}}), BOT, False) == []
 
 
 def test_allow_large_change_skips_only_the_loss_limit():
@@ -122,7 +141,7 @@ class FakeWiki:
 
 @pytest.fixture
 def site(tmp_path):
-    targets = pages(load_config(), tmp_path)
+    targets = pages(load_config(EXAMPLE_CONFIG), tmp_path)
     for path, _, _ in targets:
         path.write_text(json.dumps(data(DOVs=3)), encoding="utf-8")
     wiki = {map_title: live({"markers": {}}, "Editor") for _, _, map_title in targets}
@@ -134,7 +153,7 @@ def run(client, targets, **options):
 
 
 def test_pages():
-    found = {(path.name, title, map_title) for path, title, map_title in pages(load_config())}
+    found = {(path.name, title, map_title) for path, title, map_title in pages(load_config(EXAMPLE_CONFIG))}
     assert len(found) == 11
     assert ("Olympus.json", "Map:Olympus/Data", "Map:Olympus") in found
     assert ("ArcwoodPlants.json", "Map:Arcwood/Plants/Data", "Map:Arcwood/Plants") in found

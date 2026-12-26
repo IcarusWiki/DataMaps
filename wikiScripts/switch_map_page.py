@@ -12,7 +12,6 @@ import json
 import math
 import re
 import sys
-from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +22,9 @@ from resource_objects import load_config  # noqa: E402
 from wiki_api import WikiReader  # noqa: E402
 
 SAME_PLACE = 100.0
-TEXT_FIELDS = ("name", "description", "article")
+NUDGED = 1.0
+POSITION_FIELDS = ("x", "y")
+GENERATED_ID = re.compile(r"\w+-\d+")
 
 
 def old_group_names(config: dict) -> dict[str, str]:
@@ -40,19 +41,62 @@ def _comparable(field: str, value):
     return value
 
 
-def _counterpart(marker: dict, candidates: list[dict], stable_ids: bool) -> dict | None:
-    """Find the same marker in the data page: by ID if IDs are stable, else (or if it's not there) by position."""
+def _distance(first: dict, second: dict) -> float:
+    return math.dist((first["x"], first["y"]), (second["x"], second["y"]))
+
+
+def _match(markers: list[dict], candidates: list[dict], stable_ids: bool) -> dict[int, dict]:
+    """Pair each wiki marker (by its index) with a generated one: by ID if IDs are stable, then by position.
+
+    Every generated marker is used once, so a marker that an editor added beside it stays unmatched.
+    """
+    found: dict[int, dict] = {}
+    left = {marker["id"]: marker for marker in candidates}
     if stable_ids:
-        for other in candidates:
-            if other["id"] == marker.get("id"):
-                return other
-    here = (marker["x"], marker["y"])
-    near = min(candidates, key=lambda other: math.dist(here, (other["x"], other["y"])), default=None)
-    return near if near and math.dist(here, (near["x"], near["y"])) <= SAME_PLACE else None
+        for index, marker in enumerate(markers):
+            if marker.get("id") in left:
+                found[index] = left.pop(marker["id"])
+
+    def cell(marker: dict) -> tuple[int, int]:
+        return math.floor(marker["x"] / SAME_PLACE), math.floor(marker["y"] / SAME_PLACE)
+
+    cells: dict[tuple[int, int], list[dict]] = {}
+    for candidate in left.values():
+        cells.setdefault(cell(candidate), []).append(candidate)
+    pairs = []
+    for index, marker in enumerate(markers):
+        if index in found:
+            continue
+        column, row = cell(marker)
+        for near in ((column + dx, row + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+            pairs += [
+                (distance, index, candidate["id"]) for candidate in cells.get(near, [])
+                if (distance := _distance(marker, candidate)) <= SAME_PLACE
+            ]
+    for _, index, marker_id in sorted(pairs):
+        if index not in found and marker_id in left:
+            found[index] = left.pop(marker_id)
+    return found
 
 
 def _without_amount(text: str) -> str:
     return re.sub(r"^(Amount of .*: )\d+$", r"\1", text)
+
+
+def _looks_generated(marker: dict) -> bool:
+    return bool(GENERATED_ID.fullmatch(str(marker.get("id")))) and _without_amount(marker.get("description", "")) != marker.get("description")
+
+
+def _report_lines(report: dict, limit: int | None) -> list[str]:
+    def some(entries: list[str]) -> str:
+        shown = entries[:limit]
+        return ", ".join(shown) + (" ..." if len(shown) < len(entries) else "")
+
+    lines = [f"{group}: {len(rows)} markers are not in the data page: {some(rows)}" for group, rows in report["not_in_data"].items()]
+    lines += [f"{group}: {len(rows)} markers move: {some(rows)}" for group, rows in report["moved"].items()]
+    for group, changes in report["changed"].items():
+        lines += [f"{group}: {len(rows)} x {change} [{some(rows)}]" for change, rows in changes.items()]
+    return lines
 
 
 def switch_page(
@@ -68,7 +112,7 @@ def switch_page(
     page = {"$schema": live["$schema"], "include": include}
     page.update({key: value for key, value in live.items() if key not in page})
     page["groups"], page["markers"] = {}, {}
-    report = {"removed": {}, "not_in_data": {}, "text_changed": {}}
+    report = {"removed": {}, "not_in_data": {}, "changed": {}, "moved": {}}
 
     for name, group in live.get("groups", {}).items():
         target = old_groups.get(name, name)
@@ -87,22 +131,30 @@ def switch_page(
         if target not in data["markers"]:
             page["markers"][name] = markers
             continue
-        candidates = data["markers"][target]
-        missing, changes = [], Counter()
-        for marker in markers:
-            other = _counterpart(marker, candidates, stable_ids)
+        found = _match(markers, data["markers"][target], stable_ids)
+        missing, moved, changes = [], [], {}
+        for index, marker in enumerate(markers):
+            label = str(marker.get("id"))
+            other = found.get(index)
             if other is None:
-                missing.append(f"{marker.get('id')} ({marker['x']}, {marker['y']})")
+                missing.append(marker)
                 continue
-            for field in TEXT_FIELDS:
-                old, new = marker.get(field, ""), other.get(field, "")
-                if _without_amount(old) != _without_amount(new):
-                    changes[f"{field}: {old} -> {new}"] += 1
+            if (distance := _distance(marker, other)) > NUDGED:
+                moved.append(f"{label} by {distance:.0f} units")
+            ignored = POSITION_FIELDS if stable_ids else (*POSITION_FIELDS, "id")
+            for field in dict.fromkeys([*marker, *other]):
+                old, new = marker.get(field, "(none)"), other.get(field, "(none)")
+                if field not in ignored and _without_amount(str(old)) != _without_amount(str(new)):
+                    changes.setdefault(f"{field}: {old} -> {new}", []).append(label)
         report["removed"][name] = len(markers)
         if missing:
-            report["not_in_data"][name] = missing
+            # Markers that look hand-made come first, so they don't drown among outdated generated ones.
+            missing.sort(key=_looks_generated)
+            report["not_in_data"][name] = [f"{marker.get('id')} ({marker['x']}, {marker['y']})" for marker in missing]
         if changes:
-            report["text_changed"][name] = dict(changes)
+            report["changed"][name] = changes
+        if moved:
+            report["moved"][name] = moved
     return page, report
 
 
@@ -130,11 +182,11 @@ def main() -> None:
     print(f"{map_title} (revision {live['revid']} by {live['user']}): new text in {args.out}")
     print(f"  Markers that now come from the data page: {sum(report['removed'].values())}")
     print(f"  Stays on the page: groups {page['groups']}, markers {({k: len(v) for k, v in page['markers'].items()})}")
-    for group, markers in report["not_in_data"].items():
-        print(f"  {group}: {len(markers)} markers are not in the data page: {', '.join(markers[:10])}{' ...' if len(markers) > 10 else ''}")
-    for group, changes in report["text_changed"].items():
-        for change, count in changes.items():
-            print(f"  {group}: {count} x {change}")
+    full_report = args.out.with_suffix(".report.txt")
+    full_report.write_text("\n".join(_report_lines(report, None)) + "\n", encoding="utf-8", newline="\n")
+    for line in _report_lines(report, 5):
+        print(f"  {line}")
+    print(f"  Full list: {full_report}")
 
 
 if __name__ == "__main__":

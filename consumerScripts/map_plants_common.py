@@ -1045,7 +1045,7 @@ def cluster_world(
     threshold: float | None = None,
     max_cluster_count: int = DEFAULT_MAX_CLUSTER_COUNT,
 ) -> dict[str, list[tuple[float, float, int]]]:
-    """Group a map's plant positions into markers. Positions that several paks contain count once."""
+    """Group a map's plant positions into markers. For plants placed as single meshes, a repeated position counts once."""
     clustered: dict[str, list[tuple[float, float, int]]] = {}
     for group_id, positions in sorted(grouped.items()):
         if group_id in STATIC_MESH_GROUPS.values():

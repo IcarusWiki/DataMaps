@@ -2,10 +2,13 @@ import json
 
 import pytest
 
+from conftest import EXAMPLE_CONFIG
+
 from map_plants_common import PLANT_GROUPS
 from resource_objects import RESOURCE_CLASSES, group_of, load_config
 
 CONFIG = load_config()
+EXAMPLE = load_config(EXAMPLE_CONFIG)
 
 
 def item(cls="BP_IcarusMetaSpawn_C", node=None):
@@ -22,7 +25,7 @@ def item(cls="BP_IcarusMetaSpawn_C", node=None):
     ("BP_MetaDeposit_Uranium_C", None, None),
 ])
 def test_group_of_each_kind(cls, node, group):
-    assert group_of(item(cls, node), CONFIG) == group
+    assert group_of(item(cls, node), EXAMPLE) == group
 
 
 @pytest.mark.parametrize("node", ["MetaDeposit_Jungle", None])

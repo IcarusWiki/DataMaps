@@ -2,11 +2,13 @@ import json
 
 import pytest
 
+from conftest import EXAMPLE_CONFIG
+
 from build_map_data import build_all, check_fragment, plant_fragment, resource_fragment, write_fragment
 from map_plants_common import WorldConfig
 from resource_objects import load_config
 
-CONFIG = load_config()
+CONFIG = load_config(EXAMPLE_CONFIG)
 BOUNDS = (-400000.0, -400000.0, 400000.0, 400000.0)
 ITEMS = [
     {"object": "Vein10", "group": "DOVs", "x": 5.0, "y": 6.0},
@@ -88,6 +90,12 @@ def fragment(*markers):
     return {"markers": {"A": [{"id": marker_id, "x": x, "y": 0.0} for marker_id, x in markers]}}
 
 
+def test_removed_tomato_stays_away_if_its_group_shifts():
+    """One more plant nearby moves the marker a little; it is still the removed one."""
+    clusters = {"Tomato": [(-58679.0, -33200.0, 3), (5.0, 5.0, 1)]}
+    assert len(plant_fragment("Elysium", clusters, CONFIG)["markers"]["Tomato"]) == 1
+
+
 def test_marker_outside_the_map_stops():
     with pytest.raises(ValueError, match="Styx.*DOV-9.*400001"):
         check_fragment("Styx", fragment(("DOV-9", 400001.0)), BOUNDS)
@@ -143,6 +151,26 @@ def test_same_input_in_other_order_gives_the_same_files(tmp_path):
     assert (tmp_path / "a.json").read_bytes() == (tmp_path / "b.json").read_bytes()
     for path in (tmp_path / "a").iterdir():
         assert path.read_bytes() == (tmp_path / "b" / path.name).read_bytes()
+
+
+def test_plant_just_outside_the_map_is_left_out_with_a_warning(tmp_path, capsys):
+    resources, plants = inputs()
+    plants["Terrain_016"]["Wheat"].append((400300.0, 1.0, 0.0))
+    build_all(resources, plants, WORLDS, CONFIG, tmp_path / "ids.json", tmp_path / "out")
+    page = json.loads((tmp_path / "out" / "OlympusPlants.json").read_text(encoding="utf-8"))
+    assert max(marker["x"] for marker in page["markers"]["Wheat"]) < 400000
+    out = capsys.readouterr().out
+    assert "::warning::Olympus: Wheat" in out and "400300" in out
+
+
+def test_renamed_object_keeps_its_id_in_the_next_build(tmp_path):
+    resources, plants = inputs()
+    build_all(resources, plants, WORLDS, CONFIG, tmp_path / "ids.json", tmp_path / "out")
+    before = (tmp_path / "out" / "Styx.json").read_bytes()
+    for item in resources["Terrain_017"]:
+        item["object"] = "Renamed" + item["object"]
+    build_all(resources, plants, WORLDS, CONFIG, tmp_path / "ids.json", tmp_path / "out")
+    assert (tmp_path / "out" / "Styx.json").read_bytes() == before
 
 
 @pytest.mark.parametrize("which", [0, 1])

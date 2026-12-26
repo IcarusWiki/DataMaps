@@ -27,7 +27,7 @@ from marker_ids import assign_ids
 from resource_objects import group_of, load_config, load_resource_partials
 
 ROOT = Path(__file__).resolve().parents[1]
-REMOVED_MARKER_DISTANCE = 1.0
+REMOVED_MARKER_DISTANCE = 500.0  # a marker moves a little when a plant is added near it
 
 
 def _page(groups: dict, markers: dict, config: dict) -> dict:
@@ -107,6 +107,22 @@ def plant_fragment(name: str, clusters: dict[str, list[tuple[float, float, int]]
     return _page(groups, markers, config)
 
 
+def leave_out_plants_outside(
+    name: str, clusters: dict[str, list[tuple[float, float, int]]], bounds: tuple[float, float, float, float],
+) -> dict[str, list[tuple[float, float, int]]]:
+    """Drop markers just past the border. One stray plant must not stop the update of every map."""
+    min_x, min_y, max_x, max_y = bounds
+    kept = {}
+    for plant, positions in clusters.items():
+        kept[plant] = []
+        for x, y, count in positions:
+            if min_x <= x <= max_x and min_y <= y <= max_y:
+                kept[plant].append((x, y, count))
+            else:
+                print(f"::warning::{name}: {plant} at {x:.0f}, {y:.0f} lies outside the map and is left out.")
+    return kept
+
+
 def check_fragment(name: str, fragment: dict, bounds: tuple[float, float, float, float]) -> None:
     min_x, min_y, max_x, max_y = bounds
     every = [marker for group in fragment["markers"].values() for marker in group]
@@ -159,13 +175,16 @@ def build_all(
             items = [
                 {**item, "group": group} for item in resources[entry["world"]] if (group := group_of(item, config))
             ]
-            ids[name] = assign_ids(items, ids.get(name, {"ids": {}, "retired": []}), config)
+            last = out_dir / f"{name}.json"
+            previous = json.loads(last.read_text(encoding="utf-8"))["markers"] if last.exists() else {}
+            ids[name] = assign_ids(items, ids.get(name, {"ids": {}, "retired": []}), config, previous)
             pages[name] = resource_fragment(name, items, ids[name]["ids"], config)
             check_fragment(name, pages[name], world.bounds)
         if not plants.get(entry["world"]):
             raise ValueError(f"No plants found for {name}. Is its pak missing?")
         page_name = f"{name}Plants"
-        pages[page_name] = plant_fragment(name, cluster_world(world, plants[entry["world"]]), config)
+        clusters = leave_out_plants_outside(name, cluster_world(world, plants[entry["world"]]), world.bounds)
+        pages[page_name] = plant_fragment(name, clusters, config)
         check_fragment(page_name, pages[page_name], world.bounds)
 
     for page_name, page in pages.items():

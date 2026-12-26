@@ -25,7 +25,8 @@ doesn't use, best in a group of their own.
 
 ## Changing what the maps show
 
-Everything is in `mapData/config.json`; the scripts hold no choices.
+Everything is in `mapData/config.json`; the scripts hold no choices. A change reaches the wiki only after the next build: run
+"Process Icarus Data" in `IcarusWiki/Data` or `build_local.py` (see below), then publish.
 
 - **Names, icons, texts of resources**: `groups`. A game object that fits no group stops the build, so a new resource is noticed.
 - **Leave out a plant on the four big maps**: `without_plants_on_big_maps`.
@@ -33,14 +34,16 @@ Everything is in `mapData/config.json`; the scripts hold no choices.
 - **Plant group and link**: `plants`. A group must be the plant's page name with underscores, because the wiki's `Template:Plant Maps`
   filters by it. Without an entry, the plant's own ID is used.
 
-`mapData/marker-ids.json` stores which game object has which marker ID, so links to a marker keep working. The build adds new objects.
+`mapData/marker-ids.json` stores which game object has which marker ID, so links to a marker keep working. The build adds new objects, and
+passes an ID on if the game renames an object without moving it.
 Don't edit or delete entries.
 
 ## When publishing stops
 
 Nothing is published if one check fails. The run lists the reasons:
 
-- **A group would lose more than 5% and more than 2 markers, or disappear.** Compare the commit in `generated/` with the game. If the loss
+- **A group would lose more than 5% and more than 2 markers, or disappear.** For resources, a marker also counts as lost if its ID
+  changes or it moves more than 1,000 units. Compare the commit in `generated/` with the game. If the loss
   is real, start the workflow by hand with `allow_large_change`. If not, a pak was probably read wrongly.
 - **A person edited a data page.** Move their change to the map page or to `config.json`, then undo the edit on the data page.
   Publishing goes on once the page holds the bot's last version again.

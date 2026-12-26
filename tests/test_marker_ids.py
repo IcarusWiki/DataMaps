@@ -1,7 +1,9 @@
+from conftest import EXAMPLE_CONFIG
+
 from marker_ids import assign_ids, seed_ids
 from resource_objects import load_config
 
-CONFIG = load_config()
+CONFIG = load_config(EXAMPLE_CONFIG)
 
 
 def item(name, group="DOVs", x=0.0, y=0.0, spawn=None):
@@ -31,10 +33,35 @@ def test_new_exotic_uses_its_spawn_name():
 
 def test_new_exotic_with_used_or_empty_name_gets_a_number():
     known = {"ids": {"Old": "Pro_L5"}, "retired": ["Pro_L6"]}
-    items = [item("A", "Exotics", spawn="Pro_L5"), item("B", "Exotics", spawn=""), item("C", "Exotics", spawn="Pro_L6"),
+    items = [item("Old", "Exotics", spawn="Pro_L5"), item("A", "Exotics", spawn="Pro_L5"), item("B", "Exotics", spawn=""), item("C", "Exotics", spawn="Pro_L6"),
              item("D", "Exotics", spawn="Pro_L7"), item("E", "RedTrees", spawn="Pro_L7")]
     ids = assign_ids(items, known, CONFIG)["ids"]
     assert [ids[name] for name in "ABCDE"] == ["Exotic-1", "Exotic-2", "Exotic-3", "Pro_L7", "RedTree-1"]
+
+
+def test_renamed_object_at_the_same_place_keeps_the_id():
+    known = {"ids": {"Old": "DOV-3"}, "retired": []}
+    previous = {"DOVs": [marker("DOV-3", 100.12, 5.0)], "Oil": [marker("Oil-1", 100.12, 5.0)]}
+    result = assign_ids([item("New", x=100.1234, y=5.0)], known, CONFIG, previous)
+    assert result["ids"] == {"New": "DOV-3"}
+
+
+def test_id_of_an_object_that_still_exists_is_not_taken_over():
+    known = {"ids": {"Old": "DOV-3"}, "retired": []}
+    result = assign_ids([item("New"), item("Old")], known, CONFIG, {"DOVs": [marker("DOV-3")]})
+    assert result["ids"] == {"New": "DOV-4", "Old": "DOV-3"}
+
+
+def test_other_kind_of_resource_at_the_same_place_gets_its_own_id():
+    known = {"ids": {"Old": "DOV-3"}, "retired": []}
+    result = assign_ids([item("New", "Oil")], known, CONFIG, {"DOVs": [marker("DOV-3")]})
+    assert result["ids"] == {"New": "Oil-1", "Old": "DOV-3"}
+
+
+def test_renamed_and_moved_exotic_keeps_its_spawn_name():
+    known = {"ids": {"Old": "OLY_L13"}, "retired": []}
+    result = assign_ids([item("New", "Exotics", 900.0, spawn="OLY_L13")], known, CONFIG, {"Exotics": [marker("OLY_L13")]})
+    assert result["ids"] == {"New": "OLY_L13"}
 
 
 def test_removed_object_keeps_its_entry():

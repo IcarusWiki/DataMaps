@@ -28,6 +28,7 @@ jobs:
       - name: Checkout DataMaps
         uses: actions/checkout@v6
         with:
+          ref: main # also when an old run is started again, so it can't bring back old markers
           fetch-depth: 1
 
       - name: Set up Python
@@ -52,4 +53,4 @@ jobs:
           if [ "$DRY_RUN" = "true" ]; then options+=(--dry-run); fi
           if [ "$ALLOW_LARGE_CHANGE" = "true" ]; then options+=(--allow-large-change); fi
           python wikiScripts/publish_map_data.py "${options[@]}" \
-            --summary "Automated update from https://github.com/IcarusWiki/DataMaps ${GITHUB_SHA}"
+            --summary "Automated update from https://github.com/IcarusWiki/DataMaps $(git rev-parse HEAD)"

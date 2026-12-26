@@ -1,0 +1,144 @@
+{
+  "schema": "https://icarus.wiki.gg/extensions/DataMaps/schemas/v17.3.json",
+  "maps": {
+    "Olympus": {
+      "world": "Terrain_016",
+      "resources": true,
+      "texts": {
+        "Exotics": "An Exotic Deposit is possible at this location. Only three are active on Olympus at a time."
+      }
+    },
+    "Styx": {
+      "world": "Terrain_017",
+      "resources": true,
+      "texts": {
+        "Exotics": "An Exotic Deposit is possible at this location. Only three are active on Styx at a time."
+      }
+    },
+    "Prometheus": {
+      "world": "Terrain_019",
+      "resources": true
+    },
+    "Elysium": {
+      "world": "Terrain_021",
+      "resources": true,
+      "without_plant_markers": [
+        { "plant": "Tomato", "x": -58699.54, "y": -33215.33 }
+      ]
+    },
+    "Arcwood": {
+      "world": "Outpost_002",
+      "resources": false
+    },
+    "Holdfast": {
+      "world": "Outpost_005",
+      "resources": false
+    },
+    "Iceholm": {
+      "world": "Outpost_003",
+      "resources": false
+    }
+  },
+  "groups": {
+    "DOVs": {
+      "class": "BP_DeepOreDepositSpawn_C",
+      "name": "Deep Ore Veins",
+      "size": 30,
+      "icon": "Icon deep-mining.png",
+      "id_prefix": "DOV-",
+      "marker_name": "Vein #{n}",
+      "text": "Deep Ore Veins can have a different selection of resources.",
+      "wikitext": true,
+      "article": "Deep Ore Veins"
+    },
+    "HighYieldDOVs": {
+      "class": "BP_Deep_Mining_Ore_Deposit_High_Yeild_C",
+      "name": "High-Yield Deep Ore Veins",
+      "size": 30,
+      "icon": "Icon deep-mining.png",
+      "id_prefix": "HighYield-",
+      "marker_name": "High-Yield Vein #{n}",
+      "text": "Deep Ore Veins can have a different selection of resources.",
+      "wikitext": true,
+      "article": "Deep Ore Veins"
+    },
+    "Exotics": {
+      "nodes": ["MetaDeposit_Conifer", "MetaDeposit_Desert", "MetaDeposit_Arctic"],
+      "name": "Exotic Deposits",
+      "size": 60,
+      "icon": "Icon exotics.png",
+      "id_prefix": "Exotic-",
+      "marker_name": "{id}",
+      "text": "An Exotic Deposit is possible at this location.",
+      "wikitext": false,
+      "article": "Exotics#Deposits"
+    },
+    "RedSeeds": {
+      "class": "BP_ExoticPlantSpawn_C",
+      "name": "Red Exotic Seeds",
+      "size": 80,
+      "icon": "ITEM Volatile Exotic Seed.png",
+      "id_prefix": "RedSeed-",
+      "marker_name": "{id}",
+      "text": "An Exotic Plant Seed is possible at this location.",
+      "wikitext": false,
+      "article": "Exotics#Deposits"
+    },
+    "RedTrees": {
+      "nodes": ["MetaDeposit_Volcanic"],
+      "name": "Red Exotic Trees",
+      "size": 60,
+      "icon": "ITEM Volatile Raw Exotics.png",
+      "id_prefix": "RedTree-",
+      "marker_name": "{id}",
+      "text": "An Exotic Tree is possible at this location.",
+      "wikitext": false,
+      "article": "Exotics#Deposits"
+    },
+    "Geysers": {
+      "class": "BP_EnzymeGeyser_C",
+      "name": "Enzyme Geysers",
+      "size": 50,
+      "icon": "ITEM Mission Delivery Crystal.png",
+      "id_prefix": "Geyser-",
+      "marker_name": "Geyser #{n}",
+      "text": "Enzyme Geysers are natural formations found across several biomes in Icarus.",
+      "wikitext": true,
+      "article": "Enzyme Geysers"
+    },
+    "Uranium": {
+      "nodes": ["MetaDeposit_Uranium"],
+      "name": "Uranium Deposits",
+      "size": 60,
+      "icon": "ICON Uranium Rod (Currency).png",
+      "id_prefix": "Uranium-",
+      "marker_name": "{id}",
+      "text": "A Uranium Deposit is possible at this location.",
+      "wikitext": false,
+      "article": "Exotics#Deposits"
+    },
+    "Oil": {
+      "class": "BP_OilGeyser_C",
+      "name": "Oil Geysers",
+      "size": 60,
+      "icon": "Crude Oil Lightshadow.png",
+      "id_prefix": "Oil-",
+      "marker_name": "Oil Geyser #{n}",
+      "text": "Place a [[Pump Jack]] on top of an Oil Geyser to extract Oil.",
+      "wikitext": true,
+      "article": "Crude Oil"
+    }
+  },
+  "ignored_classes": ["BP_MetaDeposit_Uranium_C"],
+  "without_plants_on_big_maps": ["Aloe", "Cactus", "ConiferFlower", "PalmBush"],
+  "plants": {
+    "Beans": { "group": "Soy_Bean" },
+    "Berries": { "group": "Wild_Berry" },
+    "Coffee": { "group": "Coffee_Bean" },
+    "Reed": { "group": "Reed_Flower" },
+    "SugarCane": { "group": "Sugar_Cane" },
+    "PricklyPear": { "group": "Prickly_Pear" },
+    "Kiwi": { "group": "Kiwifruit" },
+    "ConiferFlower": { "group": "Conifer_Flower", "article": null }
+  }
+}

@@ -1,7 +1,7 @@
 """Give every resource marker an ID that never changes, so links to a marker keep working.
 
 mapData/marker-ids.json stores, per map, which game object has which ID. An ID stays with its object even if the object is
-moved or removed. "retired" lists IDs that were on the wiki without an object in the game. No ID is given out twice.
+moved or removed. If the game renames an object, the new one takes over the ID. "retired" lists IDs that were on the wiki without an object in the game. No ID is given out twice.
 """
 
 from __future__ import annotations
@@ -18,9 +18,33 @@ def _next_number(prefix: str, used: set[str]) -> int:
     return max((int(match[1]) for match in numbers if match), default=0) + 1
 
 
-def assign_ids(items: list[dict], known: dict, config: dict) -> dict:
-    """Return the map's updated entry. Known objects keep their ID, new ones get the next free one."""
+def _take_over_ids(items: list[dict], ids: dict[str, str], config: dict, previous: dict[str, list[dict]]) -> None:
+    """Give new objects the ID of a vanished one that is the same spot: same place and group, or same spawn name."""
+    present = {item["object"] for item in items}
+    vanished = {marker_id: name for name, marker_id in ids.items() if name not in present}
+    new = sorted((item for item in items if item["object"] not in ids), key=lambda item: item["object"])
+
+    def take_over(item: dict, marker_id: str) -> None:
+        del ids[vanished.pop(marker_id)]
+        ids[item["object"]] = marker_id
+
+    for item in new:
+        for marker in previous.get(item["group"], []):
+            if marker["id"] in vanished and math.dist((item["x"], item["y"]), (marker["x"], marker["y"])) <= SAME_POSITION:
+                take_over(item, marker["id"])
+                break
+    for item in new:
+        if item["object"] not in ids and item["spawn"] in vanished and config["groups"][item["group"]]["marker_name"] == "{id}":
+            take_over(item, item["spawn"])
+
+
+def assign_ids(items: list[dict], known: dict, config: dict, previous: dict[str, list[dict]] | None = None) -> dict:
+    """Return the map's updated entry. Known objects keep their ID, new ones get the next free one.
+
+    `previous` holds the markers of the last build by group. It tells where vanished objects were.
+    """
     ids = dict(known["ids"])
+    _take_over_ids(items, ids, config, previous or {})
     used = set(ids.values()) | set(known["retired"])
     for item in sorted(items, key=lambda item: item["object"]):
         if item["object"] in ids:

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 from pathlib import Path
@@ -22,6 +23,7 @@ from wiki_api import WikiClient, WikiError  # noqa: E402
 
 LOSS_SHARE = 0.05
 LOSS_COUNT = 2
+MOVED_FAR = 1000.0
 MAX_BYTES = 3_500_000  # the wiki's limit is 4 MB
 
 
@@ -58,6 +60,16 @@ def _is_undone_edit(client, title: str, live: dict, bot: str) -> bool:
         return False
 
 
+def _count_lost(old: list[dict], new: list[dict], stable_ids: bool) -> int:
+    """Count old markers that are gone. With stable IDs, another ID or a far move counts too: it breaks links to the marker."""
+    if not stable_ids:
+        return len(old) - len(new)
+    now = {marker["id"]: (marker["x"], marker["y"]) for marker in new}
+    return sum(
+        marker["id"] not in now or math.dist(now[marker["id"]], (marker["x"], marker["y"])) > MOVED_FAR for marker in old
+    )
+
+
 def find_problems(
     title: str, new: dict, live: dict | None, map_page: dict, bot: str | None, allow_large_change: bool,
 ) -> list[str]:
@@ -75,10 +87,11 @@ def find_problems(
         except json.JSONDecodeError as exc:
             return [*problems, f"{title} on the wiki is not valid JSON: {exc}"]
         for group, markers in {} if allow_large_change else old_markers.items():
-            before, after = len(markers), len(new["markers"].get(group, []))
-            lost = before - after
+            new_markers = new["markers"].get(group, [])
+            before, after = len(markers), len(new_markers)
+            lost = _count_lost(markers, new_markers, stable_ids=not title.endswith("/Plants/Data"))
             if before and (after == 0 or (lost > LOSS_COUNT and lost > before * LOSS_SHARE)):
-                problems.append(f"{title}: {group} would go from {before} to {after} markers")
+                problems.append(f"{title}: {group} would go from {before} to {after} markers; {lost} old ones are gone, renamed or moved far")
 
     try:
         shown = json.loads(map_page["text"])
