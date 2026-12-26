@@ -8,7 +8,7 @@ Map data for the [ICARUS Wiki](https://icarus.wiki.gg), built from the game file
    `extract_plant_map_partials.py` (plants) and `extract_resource_partials.py` (veins, exotic deposits, oil and enzyme geysers).
 2. `build_map_data.py` combines their results into `generated/`, and the workflow commits them here.
 3. The workflow "Publish Map Data" in this repo checks the files against the live wiki and saves them with the organization's bot.
-   For now it only starts by hand.
+   It starts by itself when a commit changes `generated/`. You can also start it by hand, for example as a dry run.
 
 The maps' background, settings, caves and other hand-made markers live on the wiki, not here.
 
@@ -44,7 +44,7 @@ Nothing is published if one check fails. The run lists the reasons:
 
 - **A group would lose more than 5% and more than 2 markers, or disappear.** For resources, a marker also counts as lost if its ID
   changes or it moves more than 1,000 units. Compare the commit in `generated/` with the game. If the loss
-  is real, start the workflow by hand with `allow_large_change`. If not, a pak was probably read wrongly.
+  is real, start the workflow by hand with `dry_run` off and `allow_large_change` on. If not, a pak was probably read wrongly.
 - **A person edited a data page.** Move their change to the map page or to `config.json`, then undo the edit on the data page.
   Publishing goes on once the page holds the bot's last version again.
 - **An ID is used twice, a page is too large, or a page is missing.** The message names it.

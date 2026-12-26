@@ -1,6 +1,12 @@
 name: Publish Map Data
 
 on:
+  # The pipeline's commits. The inputs below are empty then, so it publishes and accepts no large change.
+  push:
+    branches:
+      - main
+    paths:
+      - "generated/**"
   workflow_dispatch:
     inputs:
       dry_run:
