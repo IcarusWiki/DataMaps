@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Collection, Iterator
 from pathlib import Path
 
 CONFIG_PATH = Path(__file__).resolve().parents[1] / "mapData" / "config.json"
@@ -23,26 +24,34 @@ def _property(export: dict, name: str, field: str):
     return (export.get("Properties", {}).get(name) or {}).get(field)
 
 
-def read_resource_objects(exports: list[dict], classes: list[tuple[str, str | None]]) -> list[dict]:
-    """Combine Ue4Export's objects of one map with their classes from the map's header."""
+def actors_with_components(
+    exports: list[dict], classes: list[tuple[str, str | None]], wanted: Collection[str],
+) -> Iterator[tuple[dict, str, dict]]:
+    """Yield each object of the wanted classes with its class and the properties of its root component, which hold its place."""
     if len(exports) != len(classes):
         raise ValueError(f"The export has {len(exports)} objects, but the header lists {len(classes)}")
     components = {(export.get("Outer"), export.get("Name")): export for export in exports}
-
-    found = []
     for export, (name, class_name) in zip(exports, classes):
-        if class_name not in RESOURCE_CLASSES:
+        if class_name not in wanted:
             continue
         if export.get("Name") != name:
             raise ValueError(f"The export has {export.get('Name')} where the header lists {name}")
         # Looks like SceneComponent'World:PersistentLevel.BP_OilGeyser7.Root'
         path = _property(export, "RootComponent", "ObjectName") or ""
         component = components.get((name, re.split(r"[.:]", path.strip("'"))[-1]), {})
-        x, y = _property(component, "RelativeLocation", "X"), _property(component, "RelativeLocation", "Y")
+        yield export, class_name, component.get("Properties", {})
+
+
+def read_resource_objects(exports: list[dict], classes: list[tuple[str, str | None]]) -> list[dict]:
+    """Combine Ue4Export's objects of one map with their classes from the map's header."""
+    found = []
+    for export, class_name, component in actors_with_components(exports, classes, RESOURCE_CLASSES):
+        location = component.get("RelativeLocation") or {}
+        x, y = location.get("X"), location.get("Y")
         if x is None or y is None:
-            raise ValueError(f"{name} ({class_name}) has no position")
+            raise ValueError(f"{export['Name']} ({class_name}) has no position")
         found.append({
-            "object": name,
+            "object": export["Name"],
             "class": class_name,
             "x": x,
             "y": y,

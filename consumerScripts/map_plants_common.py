@@ -639,6 +639,10 @@ def write_asset_list(asset_list_path: str | Path, mode: str, package_refs: list[
             handle.write("\n")
 
 
+def developer_levels(world: WorldConfig) -> list[str]:
+    return [ref for ref in world.package_refs if "/Developer/" in ref]
+
+
 def collect_package_refs(worlds: list[WorldConfig]) -> list[str]:
     package_refs: list[str] = []
     for world in worlds:
