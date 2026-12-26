@@ -1,6 +1,6 @@
 import pytest
 
-from resource_objects import read_resource_objects
+from resource_objects import load_resource_partials, read_resource_objects
 
 
 def actor(name, spawn=None, node=None, root="Root"):
@@ -56,3 +56,18 @@ def test_header_and_export_must_have_the_same_order():
     exports = [actor("BP_OilGeyser7"), component("BP_OilGeyser7", 1.0, 1.0)]
     with pytest.raises(ValueError, match="BP_OilGeyser7.*BP_OilGeyser8"):
         read_resource_objects(exports, [("BP_OilGeyser8", "BP_OilGeyser_C"), ("Root", None)])
+
+
+def test_partials_of_all_paks_are_combined(tmp_path):
+    (tmp_path / "s25").mkdir()
+    (tmp_path / "s25" / "resources-s25.json").write_text('{"worlds": {"Terrain_016": [{"object": "A"}]}}')
+    (tmp_path / "s25" / "_complete.json").write_text('{"pak": "s25"}')
+    (tmp_path / "resources-s27.json").write_text('{"worlds": {"Terrain_017": [{"object": "B"}]}}')
+    assert load_resource_partials(tmp_path) == {"Terrain_016": [{"object": "A"}], "Terrain_017": [{"object": "B"}]}
+
+
+def test_same_map_in_two_paks_stops(tmp_path):
+    for pak in ("s25", "s27"):
+        (tmp_path / f"resources-{pak}.json").write_text('{"worlds": {"Terrain_016": []}}')
+    with pytest.raises(ValueError, match="Terrain_016"):
+        load_resource_partials(tmp_path)

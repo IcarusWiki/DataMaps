@@ -25,10 +25,8 @@ from map_plants_common import (
     run_ue4export,
     write_asset_list,
 )
-from resource_objects import read_resource_objects
+from resource_objects import load_config, read_resource_objects
 from umap_classes import read_export_classes
-
-RESOURCE_WORLDS = ["Terrain_016", "Terrain_017", "Terrain_019", "Terrain_021"]
 
 
 def require_env(name: str) -> str:
@@ -51,8 +49,9 @@ def main() -> None:
     if not pak_path.is_file():
         fail(f"Pak file not found: {pak_path}")
 
-    worlds = load_world_configs(find_data_root(args.data_root), RESOURCE_WORLDS)
-    missing = set(RESOURCE_WORLDS) - {world.world_id for world in worlds}
+    wanted = [entry["world"] for entry in load_config()["maps"].values() if entry["resources"]]
+    worlds = load_world_configs(find_data_root(args.data_root), wanted)
+    missing = set(wanted) - {world.world_id for world in worlds}
     if missing:
         fail(f"Maps not found in the game data: {', '.join(sorted(missing))}")
     # Only the main level holds resources. Ue4Export fails if a listed map isn't in the pak, so look first.

@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
+CONFIG_PATH = Path(__file__).resolve().parents[1] / "mapData" / "config.json"
+NODE_CLASS = "BP_IcarusMetaSpawn_C"  # one class for several resources; its node tells which
 RESOURCE_CLASSES = frozenset({
     "BP_DeepOreDepositSpawn_C",
     "BP_Deep_Mining_Ore_Deposit_High_Yeild_C",  # the game's own spelling
-    "BP_IcarusMetaSpawn_C",
+    NODE_CLASS,
     "BP_ExoticPlantSpawn_C",
     "BP_OilGeyser_C",
     "BP_EnzymeGeyser_C",
@@ -46,3 +50,45 @@ def read_resource_objects(exports: list[dict], classes: list[tuple[str, str | No
             "spawn": _property(export, "Spawn_Identifier", "Value"),
         })
     return sorted(found, key=lambda item: item["object"])
+
+
+def load_config(path: Path = CONFIG_PATH) -> dict:
+    """Read mapData/config.json and check that no setting is missing."""
+    config = json.loads(Path(path).read_text(encoding="utf-8"))
+    required = {
+        "maps": ("world", "resources"),
+        "groups": ("name", "size", "icon", "id_prefix", "marker_name", "text", "wikitext", "article"),
+        "plants": ("group",),
+    }
+    missing = [key for key in (*required, "schema", "ignored_classes", "without_plants_on_big_maps") if key not in config]
+    for section, keys in required.items():
+        for name, entry in config.get(section, {}).items():
+            missing += [f"{section}.{name}.{key}" for key in keys if key not in entry]
+    missing += [
+        f"groups.{name}.class or nodes" for name, group in config.get("groups", {}).items()
+        if ("class" in group) == ("nodes" in group)
+    ]
+    if missing:
+        raise ValueError(f"{path} lacks: {', '.join(missing)}")
+    return config
+
+
+def group_of(item: dict, config: dict) -> str | None:
+    """Return the marker group of a resource object, or None if the config leaves its class out on purpose."""
+    if item["class"] in config["ignored_classes"]:
+        return None
+    for name, group in config["groups"].items():
+        if item["class"] == group.get("class") or (item["class"] == NODE_CLASS and item["node"] in group.get("nodes", ())):
+            return name
+    raise ValueError(f"{item['object']} ({item['class']}, node {item['node']}) fits no group in mapData/config.json")
+
+
+def load_resource_partials(folder: Path) -> dict[str, list[dict]]:
+    """Combine the resources-*.json files of all paks: world ID to objects."""
+    worlds: dict[str, list[dict]] = {}
+    for path in sorted(Path(folder).rglob("resources-*.json")):
+        for world_id, items in json.loads(path.read_text(encoding="utf-8"))["worlds"].items():
+            if world_id in worlds:
+                raise ValueError(f"{world_id} was found in more than one pak; {path.name} is the second")
+            worlds[world_id] = items
+    return worlds
