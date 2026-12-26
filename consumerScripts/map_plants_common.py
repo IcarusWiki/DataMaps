@@ -12,6 +12,8 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
+from pak_index import read_pak_index
+
 ENGINE_VERSION = "UE4_27"
 
 WORLD_TILE_SIZE = 100800
@@ -482,26 +484,11 @@ def normalize_pak_mount_point(mount_point: str) -> str:
 
 def load_pak_asset_paths(pak_file: str | Path) -> set[str]:
     try:
-        from pyuepak import PakFile
-    except Exception as exc:
-        raise RuntimeError(f"pyuepak is required to inspect pak contents: {exc}") from exc
-
-    pak = PakFile()
-    pak.read(str(pak_file))
-
-    index = getattr(pak, "_index", None)
-    mount_point = getattr(index, "mount_point", None) or getattr(pak, "mount_point", "../../../")
-    mount_root = normalize_pak_mount_point(mount_point)
-
-    asset_paths: set[str] = set()
-    for archive_path in pak.list_files():
-        relative = archive_path.replace("\\", "/").lstrip("/")
-        if mount_root:
-            full_path = PurePosixPath(mount_root) / PurePosixPath(relative)
-        else:
-            full_path = PurePosixPath(relative)
-        asset_paths.add(str(full_path))
-    return asset_paths
+        mount_point, paths = read_pak_index(pak_file)
+    except (OSError, ValueError, struct.error) as exc:
+        raise RuntimeError(f"Cannot read the file list of {pak_file}: {exc}") from exc
+    mount_root = PurePosixPath(normalize_pak_mount_point(mount_point))
+    return {str(mount_root / path) for path in paths}
 
 
 def filter_present_world_package_refs_in_pak(
