@@ -5,12 +5,12 @@ Map data for the [ICARUS Wiki](https://icarus.wiki.gg), built from the game file
 ## How it works
 
 1. The workflow "Process Icarus Data" in `IcarusWiki/Data` runs two scripts for each of the game's map paks:
-   `extract_plant_map_partials.py` (plants) and `extract_resource_partials.py` (veins, exotic deposits, oil and enzyme geysers).
+   `extract_plant_map_partials.py` (plants) and `extract_resource_partials.py` (veins, exotic deposits, oil and enzyme geysers, caves).
 2. `build_map_data.py` combines their results into `generated/`, and the workflow commits them here.
 3. The workflow "Publish Map Data" in this repo checks the files against the live wiki and saves them with the organization's bot.
    It starts by itself when a commit changes `generated/`. You can also start it by hand, for example as a dry run.
 
-The maps' background, settings, caves and other hand-made markers live on the wiki, not here.
+The maps' background, settings and hand-made markers live on the wiki, not here.
 
 ## Who edits which wiki page
 
@@ -29,6 +29,8 @@ Everything is in `mapData/config.json`; the scripts hold no choices. A change re
 "Process Icarus Data" in `IcarusWiki/Data` or `build_local.py` (see below), then publish.
 
 - **Names, icons, texts of resources**: `groups`. A game object that fits no group stops the build, so a new resource is noticed.
+- **Texts of caves**: `cave_text` in `caves.py` writes them. `caves` in the config holds the ore names and which ore list each type of cave
+  node uses. See "How caves are read".
 - **Leave out a plant on the four big maps**: `without_plants_on_big_maps`.
 - **Leave out one plant marker**: `without_plant_markers` of the map. The build warns if the marker is gone.
 - **Plant group and link**: `plants`. A group must be the plant's page name with underscores, because the wiki's `Template:Plant Maps`
@@ -61,6 +63,18 @@ python wikiScripts/publish_map_data.py --dry-run
 
 `build_local.py` needs `tools/Ue4Export/Ue4Export.exe` and a checkout of `IcarusWiki/Data` next to this repo. It only reads the game folder.
 Don't edit `generated/` by hand.
+
+## How caves are read
+
+- Each cave is a `BP_CavePrefab_C` in a developer level (paks s24, s26, s28, s30). It names a template in `/Game/Prefabs/Cave/` (pak s33),
+  which holds the entrance, worms, deep ores and ore nodes. The marker is at the entrance.
+- A marker's ID is the first letter of the level's color and a number, such as `R-100`.
+- The chances come from the game's ore lists in `D_VoxelDistributionRegion.json` and follow game updates.
+- **Which ore list a node type uses is not in the template**, so `caves.ore_lists` in the config holds it. If a type is missing there, or
+  its list is gone, the caves appear without chances and the build warns.
+- Nothing warns if the game gives a known type another list. To check one: export the `Generated` levels around such a cave as text with
+  Ue4Export, find the `BP_Voxel_GEN_*` objects in the cave, and compare their `ResourcePool` with the config. Last checked for all
+  766 caves in December 2026.
 
 ## How plants are read
 
