@@ -54,7 +54,8 @@ def assign_ids(items: list[dict], known: dict, config: dict, previous: dict[str,
         if group["marker_name"] == "{id}" and spawn not in (None, "", "None") and spawn not in used:
             marker_id = spawn
         else:
-            marker_id = f"{group['id_prefix']}{_next_number(group['id_prefix'], used)}"
+            prefix = item.get("id_prefix", group["id_prefix"])
+            marker_id = f"{prefix}{_next_number(prefix, used)}"
         ids[item["object"]] = marker_id
         used.add(marker_id)
     return {"ids": dict(sorted(ids.items())), "retired": sorted(known["retired"])}

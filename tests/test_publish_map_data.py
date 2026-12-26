@@ -82,6 +82,12 @@ def test_id_used_on_the_map_page():
     assert len(found) == 1 and "DOVs-2" in found[0] and "own" not in found[0].split()
 
 
+def test_own_marker_in_a_generated_group_with_a_used_id():
+    own = {"include": ["Map:Styx/Data"], "markers": {"Caves": [{"id": "Caves-3", "x": 5, "y": 5}, {"id": "Mine", "x": 0, "y": 0}]}}
+    found = problems(data(Caves=3), None, live(own, "Editor"))
+    assert len(found) == 1 and "Caves-3" in found[0] and "Mine" not in found[0]
+
+
 def test_markers_without_id_on_the_map_page_are_fine():
     own = {"include": ["Map:Styx/Data"], "markers": {"Mine": [{"x": 0, "y": 0}]}}
     assert problems(data(DOVs=3), None, live(own, "Editor")) == []

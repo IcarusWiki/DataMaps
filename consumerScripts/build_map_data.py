@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Turn the resource and plant positions of all paks into the wiki's map data pages.
+"""Turn the resource, cave and plant positions of all paks into the wiki's map data pages.
 
-Writes generated/<Map>.json (resources) and generated/<Map>Plants.json, and adds new objects to mapData/marker-ids.json.
+Writes generated/<Map>.json (resources and caves) and generated/<Map>Plants.json, and adds new objects to mapData/marker-ids.json.
 All choices are in mapData/config.json. Nothing is written if one map is missing or wrong.
 """
 
@@ -14,6 +14,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from caves import cave_items, load_cave_partials, load_ore_lists
 from map_plants_common import (
     PLANT_GROUPS,
     WorldConfig,
@@ -39,8 +40,8 @@ def _page(groups: dict, markers: dict, config: dict) -> dict:
 
 
 def _by_number(marker: dict) -> tuple:
-    match = re.search(r"-(\d+)$", marker["id"])
-    return (0, int(match[1]), "") if match else (1, 0, marker["id"])
+    match = re.search(r"^(.*-)(\d+)$", marker["id"])
+    return (0, match[1], int(match[2])) if match else (1, marker["id"], 0)
 
 
 def resource_fragment(name: str, items: list[dict], ids: dict[str, str], config: dict) -> dict:
@@ -58,7 +59,7 @@ def resource_fragment(name: str, items: list[dict], ids: dict[str, str], config:
                 "y": round(item["y"], 2),
                 "id": marker_id,
                 "name": group["marker_name"].format(id=marker_id, n=marker_id.removeprefix(group["id_prefix"])),
-                "description": texts.get(group_id, group["text"]),
+                "description": item.get("text", texts.get(group_id, group["text"])),
             }
             if group["wikitext"]:
                 marker["isWikitext"] = True
@@ -161,6 +162,7 @@ def write_fragment(path: Path, fragment: dict) -> None:
 def build_all(
     resources: dict[str, list[dict]],
     plants: dict[str, dict[str, list[tuple[float, float, float]]]],
+    caves: dict[str, list[dict]],
     worlds: list[WorldConfig],
     config: dict,
     ids_path: Path,
@@ -179,6 +181,9 @@ def build_all(
             items = [
                 {**item, "group": group} for item in resources[entry["world"]] if (group := group_of(item, config))
             ]
+            if not caves.get(entry["world"]):
+                raise ValueError(f"No caves found for {name}. Is their pak missing?")
+            items += caves[entry["world"]]
             last = out_dir / f"{name}.json"
             previous = json.loads(last.read_text(encoding="utf-8"))["markers"] if last.exists() else {}
             ids[name] = assign_ids(items, ids.get(name, {"ids": {}, "retired": []}), config, previous)
@@ -206,11 +211,14 @@ def main() -> None:
     args = parser.parse_args()
     try:
         config = load_config()
+        data_root = find_data_root(args.data_root)
+        worlds = load_world_configs(data_root, [entry["world"] for entry in config["maps"].values()])
+        caves, templates = load_cave_partials(args.artifact_dir / "resource-map-partials")
         build_all(
             load_resource_partials(args.artifact_dir / "resource-map-partials"),
             load_partial_positions(args.artifact_dir / "plant-map-partials"),
-            load_world_configs(find_data_root(args.data_root), [entry["world"] for entry in config["maps"].values()]),
-            config, args.ids, args.out_dir,
+            cave_items(caves, templates, worlds, load_ore_lists(data_root), config),
+            worlds, config, args.ids, args.out_dir,
         )
     except ValueError as exc:
         fail(str(exc))

@@ -92,3 +92,23 @@ def test_seed_matches_a_slightly_moved_vein_of_the_same_group_only():
 def test_seed_retires_wiki_ids_without_object():
     entry, left = seed_ids([item("A", x=5000.0)], {"DOVs": [marker("DOV-33")], "Animals": [marker("A-1")]}, CONFIG)
     assert entry == {"ids": {"A": "DOV-34"}, "retired": ["DOV-33"]} and left == ["DOV-33"]
+
+
+def cave(name, x=0.0, color="Red"):
+    return {**item(f"{color}/{name}", "Caves", x), "id_prefix": f"{color[0]}-"}
+
+
+def test_new_cave_gets_the_next_number_of_its_color():
+    known = {"ids": {"Red/A": "R-7", "Blue/A": "B-9"}, "retired": []}
+    ids = assign_ids([cave("A"), cave("New"), cave("New", color="Blue"), cave("New", color="Green")], known, CONFIG)["ids"]
+    assert (ids["Red/New"], ids["Blue/New"], ids["Green/New"]) == ("R-8", "B-10", "G-1")
+
+
+def test_moved_cave_keeps_its_id():
+    known = {"ids": {"Red/A": "R-7"}, "retired": []}
+    assert assign_ids([cave("A", x=900.0)], known, CONFIG, {"Caves": [marker("R-7")]}) == known
+
+
+def test_renamed_cave_at_the_same_place_keeps_its_id():
+    known = {"ids": {"Red/A": "R-7"}, "retired": []}
+    assert assign_ids([cave("B", x=5.0)], known, CONFIG, {"Caves": [marker("R-7", 5.0)]})["ids"] == {"Red/B": "R-7"}

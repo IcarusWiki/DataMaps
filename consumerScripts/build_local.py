@@ -19,7 +19,7 @@ from map_plants_common import find_data_root
 
 SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parent
-PAK_NAMES = [f"pakchunk0_s{number}-WindowsNoEditor" for number in range(21, 32)]  # as in icarus-pak-processors.yml
+PAK_NAMES = [f"pakchunk0_s{number}-WindowsNoEditor" for number in (*range(21, 32), 33)]  # as in icarus-pak-processors.yml
 EXTRACTORS = {
     "resource-map-partials": "extract_resource_partials.py",
     "plant-map-partials": "extract_plant_map_partials.py",

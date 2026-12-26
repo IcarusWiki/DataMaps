@@ -10,6 +10,7 @@ import math
 import re
 from pathlib import Path
 
+from map_plants_common import WorldConfig, developer_levels
 from resource_objects import actors_with_components
 
 CAVE_CLASS = "BP_CavePrefab_C"
@@ -127,3 +128,64 @@ def cave_text(template: dict, ore_lists: dict[str, dict[str, int]], settings: di
         chances = _chances(underwater, ore_lists, settings)
         lines.append(f"Underwater nodes: {sum(underwater.values())}" + (f" ({chances})" if chances else ""))
     return f"<ul>{''.join(f'<li>{line}</li>' for line in lines)}</ul>"
+
+
+def load_cave_partials(folder: Path) -> tuple[dict[str, dict[str, list[dict]]], dict[str, dict]]:
+    """Combine the caves-*.json files of all paks: caves by world ID and level, and the templates."""
+    worlds: dict[str, dict[str, list[dict]]] = {}
+    templates: dict[str, dict] = {}
+
+    def add(target: dict, new: dict, path: Path) -> None:
+        if twice := sorted(target.keys() & new.keys()):
+            raise ValueError(f"{', '.join(twice)} found in more than one pak; {path.name} is the second")
+        target.update(new)
+
+    for path in sorted(Path(folder).rglob("caves-*.json")):
+        partial = json.loads(path.read_text(encoding="utf-8"))
+        for world_id, levels in partial["worlds"].items():
+            add(worlds.setdefault(world_id, {}), levels, path)
+        add(templates, partial["templates"], path)
+    return worlds, templates
+
+
+def _warn_about_unknown_nodes(templates: list[dict], ore_lists: dict[str, dict[str, int]], settings: dict) -> None:
+    for node_type in sorted({node_type for template in templates for node_type in template["nodes"]}):
+        if _shares(node_type, ore_lists, settings) is None:
+            ore_list = settings["ore_lists"].get(node_type)
+            reason = f"its ore list {ore_list} is not in the game data" if ore_list else "it has no ore list"
+            print(f"::warning::Caves with {node_type} show no ore chances: {reason}. Check caves.ore_lists in mapData/config.json.")
+
+
+def cave_items(
+    caves: dict[str, dict[str, list[dict]]], templates: dict[str, dict], worlds: list[WorldConfig],
+    ore_lists: dict[str, dict[str, int]], config: dict,
+) -> dict[str, list[dict]]:
+    """Return the caves of each big map as items for the build. A missing level or template stops the build."""
+    group = next(name for name, entry in config["groups"].items() if "caves" in entry)
+    by_id = {world.world_id: world for world in worlds}
+    items: dict[str, list[dict]] = {}
+    used: dict[str, dict] = {}
+    for name, entry in config["maps"].items():
+        if not entry["resources"] or entry["world"] not in by_id:
+            continue  # the build itself stops if the map is missing
+        levels = caves.get(entry["world"], {})
+        missing = {ref.rsplit("/", 1)[-1] for ref in developer_levels(by_id[entry["world"]])} - levels.keys()
+        if missing:
+            raise ValueError(f"No caves read from these levels of {name}: {', '.join(sorted(missing))}. Is their pak missing?")
+        found = items[entry["world"]] = []
+        for level, level_caves in levels.items():
+            color = level.rsplit("_", 1)[-1]
+            for cave in level_caves:
+                template = templates.get(cave["template"])
+                if template is None:
+                    raise ValueError(f"{cave['object']} uses the template {cave['template']}, which was not found. Is its pak missing?")
+                if template["entrance"] is None:
+                    raise ValueError(f"{cave['object']} uses the template {cave['template']}, which has no entrance")
+                used[cave["template"]] = template
+                x, y = entrance_position(cave, template)
+                found.append({
+                    "object": cave["object"], "group": group, "x": x, "y": y, "spawn": None,
+                    "id_prefix": f"{color[0].upper()}-", "text": cave_text(template, ore_lists, config["caves"]),
+                })
+    _warn_about_unknown_nodes(list(used.values()), ore_lists, config["caves"])
+    return items

@@ -4,7 +4,10 @@ import pytest
 
 from conftest import EXAMPLE_CONFIG
 
-from caves import cave_text, entrance_position, load_ore_lists, read_caves, read_template
+from caves import (
+    cave_items, cave_text, entrance_position, load_cave_partials, load_ore_lists, read_caves, read_template,
+)
+from map_plants_common import WorldConfig
 from resource_objects import load_config
 
 PREFAB = "BP_CavePrefab_C"
@@ -188,3 +191,84 @@ def test_ore_lists_of_the_game(tmp_path):
     weights = {key("Metal_Dense"): 5, key("Ruby_Ore_Normal"): 1, key("Metal_Normal"): 20}
     path.write_text(json.dumps({"Rows": [{"Name": "Caves", "VoxelDistribution": weights}, {"Name": "Empty"}]}), encoding="utf-8")
     assert load_ore_lists(tmp_path) == {"Caves": {"Metal": 25, "Ruby": 1}, "Empty": {}}
+
+
+LEVELS = ("T017_Developer_Red", "T017_Developer_Blue")
+STYX = WorldConfig("Terrain_017", "Styx", (-9.0, -9.0, 9.0, 9.0), (
+    "/Game/Maps/Styx/T017_Main", *(f"/Game/Maps/Styx/Sublevels/Developer/{level}" for level in LEVELS)))
+CONFIG = {**load_config(EXAMPLE_CONFIG), "maps": {"Styx": {"world": "Terrain_017", "resources": True}}}
+
+
+def cave(level, name="Cave_0", template="CAVE_A"):
+    return {"object": f"{level}/{name}", "template": template, "location": [1.0, 2.0, 3.0], "rotation": [0.0] * 3, "scale": [1.0] * 3}
+
+
+def items(levels, templates, ore_lists=ORE_LISTS):
+    return cave_items({"Terrain_017": levels}, templates, [STYX], ore_lists, CONFIG)
+
+
+def test_cave_items():
+    found = items({LEVELS[0]: [cave(LEVELS[0])], LEVELS[1]: [cave(LEVELS[1])]}, {"CAVE_A": template({VOLCANIC: 87})})
+    red, blue = found["Terrain_017"]
+    assert (red["id_prefix"], blue["id_prefix"]) == ("R-", "B-")
+    assert red == {
+        "object": "T017_Developer_Red/Cave_0", "group": "Caves", "x": 1.0, "y": 2.0, "spawn": None, "id_prefix": "R-",
+        "text": cave_text(template({VOLCANIC: 87}), ORE_LISTS, SETTINGS),
+    }
+
+
+def test_missing_level_stops():
+    with pytest.raises(ValueError, match="Styx.*T017_Developer_Blue"):
+        items({LEVELS[0]: [cave(LEVELS[0])]}, {"CAVE_A": template({})})
+
+
+def test_level_without_caves_is_fine():
+    assert len(items({LEVELS[0]: [cave(LEVELS[0])], LEVELS[1]: []}, {"CAVE_A": template({})})["Terrain_017"]) == 1
+
+
+@pytest.mark.parametrize("templates, message", [
+    ({}, "T017_Developer_Red/Cave_0.*CAVE_A"),
+    ({"CAVE_A": {**template({}), "entrance": None}}, "T017_Developer_Red/Cave_0.*CAVE_A.*entrance"),
+])
+def test_missing_template_or_entrance_stops(templates, message):
+    with pytest.raises(ValueError, match=message):
+        items({LEVELS[0]: [cave(LEVELS[0])], LEVELS[1]: []}, templates)
+
+
+def test_unused_template_without_entrance_is_fine():
+    templates = {"CAVE_A": template({VOLCANIC: 1}), "CAVE_B": {**template({}), "entrance": None}}
+    assert len(items({LEVELS[0]: [cave(LEVELS[0])], LEVELS[1]: []}, templates)["Terrain_017"]) == 1
+
+
+def test_unknown_node_type_gives_one_warning(capsys):
+    caves = [cave(LEVELS[0], f"Cave_{n}") for n in range(3)]
+    items({LEVELS[0]: caves, LEVELS[1]: []}, {"CAVE_A": template({"BPHV_New": 7, VOLCANIC: 1})})
+    out = capsys.readouterr().out
+    assert out.count("::warning::") == 1 and "BPHV_New" in out and "config.json" in out
+
+
+def test_missing_ore_list_gives_a_warning(capsys):
+    items({LEVELS[0]: [cave(LEVELS[0])], LEVELS[1]: []}, {"CAVE_A": template({VOLCANIC: 1})}, {})
+    out = capsys.readouterr().out
+    assert VOLCANIC in out and "Prometheus_Volcanic_Caves" in out
+
+
+def write_partial(folder, pak, worlds, templates):
+    (folder / f"caves-{pak}.json").write_text(json.dumps({"worlds": worlds, "templates": templates}), encoding="utf-8")
+
+
+def test_partials_are_combined(tmp_path):
+    write_partial(tmp_path, "s26", {"Terrain_017": {LEVELS[0]: [1]}}, {})
+    write_partial(tmp_path, "s27", {"Terrain_017": {LEVELS[1]: []}}, {})
+    write_partial(tmp_path, "s33", {}, {"CAVE_A": {}})
+    assert load_cave_partials(tmp_path) == ({"Terrain_017": {LEVELS[0]: [1], LEVELS[1]: []}}, {"CAVE_A": {}})
+
+
+@pytest.mark.parametrize("worlds, templates, message", [
+    ({"Terrain_017": {LEVELS[0]: []}}, {}, LEVELS[0]), ({}, {"CAVE_A": {}}, "CAVE_A"),
+])
+def test_two_paks_with_the_same_part_stop(tmp_path, worlds, templates, message):
+    for pak in ("s26", "s27"):
+        write_partial(tmp_path, pak, worlds, templates)
+    with pytest.raises(ValueError, match=message):
+        load_cave_partials(tmp_path)

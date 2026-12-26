@@ -46,6 +46,19 @@ def test_exotic_has_its_id_as_name_and_the_text_of_its_map():
     assert other["description"] == "An Exotic Deposit is possible at this location."
 
 
+def test_cave_marker():
+    items = [
+        {"object": name, "group": "Caves", "x": 1.0, "y": 2.0, "id_prefix": name[0] + "-", "text": f"<ul>{name}</ul>"}
+        for name in ("Red/A", "Blue/A", "Blue/B")
+    ]
+    page = resource_fragment("Styx", items, {"Red/A": "R-1", "Blue/A": "B-10", "Blue/B": "B-2"}, CONFIG)
+    assert page["groups"] == {"Caves": {"name": "Caves", "size": [40, 40], "icon": "Icon caves.png"}}
+    assert [marker["id"] for marker in page["markers"]["Caves"]] == ["B-2", "B-10", "R-1"]
+    assert page["markers"]["Caves"][2] == {
+        "x": 1.0, "y": 2.0, "id": "R-1", "name": "R-1", "description": "<ul>Red/A</ul>", "isWikitext": True, "article": "Caves",
+    }
+
+
 def test_group_without_markers_is_left_out():
     page = resource_fragment("Olympus", ITEMS, IDS, CONFIG)
     assert list(page["groups"]) == list(page["markers"]) == ["DOVs", "Exotics"]
@@ -132,7 +145,14 @@ def inputs():
         entry["world"]: {"Tomato": [(-58699.54, -33215.33, 0.0)], "Wheat": [(1.0, 1.0, 0.0), (50.0, 1.0, 0.0), (90000.0, 1.0, 0.0)]}
         for entry in CONFIG["maps"].values()
     }
-    return resources, plants
+    caves = {
+        entry["world"]: [
+            {"object": f"Red/Cave{n}", "group": "Caves", "x": n * 10.0, "y": 5.0, "spawn": None, "id_prefix": "R-", "text": f"Cave {n}"}
+            for n in range(1, 3)
+        ]
+        for entry in CONFIG["maps"].values() if entry["resources"]
+    }
+    return resources, plants, caves
 
 
 def test_all_maps_are_written(tmp_path):
@@ -140,24 +160,25 @@ def test_all_maps_are_written(tmp_path):
     names = sorted(path.name for path in (tmp_path / "out").iterdir())
     assert len(names) == 11 and "Olympus.json" in names and "ArcwoodPlants.json" in names and "Arcwood.json" not in names
     ids = json.loads((tmp_path / "ids.json").read_text())
-    assert ids["Styx"]["ids"] == {"Vein1": "DOV-1", "Vein2": "DOV-2", "Vein3": "DOV-3"}
+    assert ids["Styx"]["ids"] == {
+        "Red/Cave1": "R-1", "Red/Cave2": "R-2", "Vein1": "DOV-1", "Vein2": "DOV-2", "Vein3": "DOV-3"}
 
 
 def test_same_input_in_other_order_gives_the_same_files(tmp_path):
-    resources, plants = inputs()
-    build_all(resources, plants, WORLDS, CONFIG, tmp_path / "a.json", tmp_path / "a")
+    resources, plants, caves = inputs()
+    build_all(resources, plants, caves, WORLDS, CONFIG, tmp_path / "a.json", tmp_path / "a")
     turned = {world: items[::-1] for world, items in reversed(resources.items())}
     turned_plants = {world: {group: list(reversed(p)) for group, p in reversed(groups.items())} for world, groups in plants.items()}
-    build_all(turned, turned_plants, WORLDS[::-1], CONFIG, tmp_path / "b.json", tmp_path / "b")
+    build_all(turned, turned_plants, {world: items[::-1] for world, items in reversed(caves.items())}, WORLDS[::-1], CONFIG, tmp_path / "b.json", tmp_path / "b")
     assert (tmp_path / "a.json").read_bytes() == (tmp_path / "b.json").read_bytes()
     for path in (tmp_path / "a").iterdir():
         assert path.read_bytes() == (tmp_path / "b" / path.name).read_bytes()
 
 
 def test_plant_just_outside_the_map_is_left_out_with_a_warning(tmp_path, capsys):
-    resources, plants = inputs()
+    resources, plants, caves = inputs()
     plants["Terrain_016"]["Wheat"].append((400300.0, 1.0, 0.0))
-    build_all(resources, plants, WORLDS, CONFIG, tmp_path / "ids.json", tmp_path / "out")
+    build_all(resources, plants, caves, WORLDS, CONFIG, tmp_path / "ids.json", tmp_path / "out")
     page = json.loads((tmp_path / "out" / "OlympusPlants.json").read_text(encoding="utf-8"))
     assert max(marker["x"] for marker in page["markers"]["Wheat"]) < 400000
     out = capsys.readouterr().out
@@ -165,16 +186,16 @@ def test_plant_just_outside_the_map_is_left_out_with_a_warning(tmp_path, capsys)
 
 
 def test_renamed_object_keeps_its_id_in_the_next_build(tmp_path):
-    resources, plants = inputs()
-    build_all(resources, plants, WORLDS, CONFIG, tmp_path / "ids.json", tmp_path / "out")
+    resources, plants, caves = inputs()
+    build_all(resources, plants, caves, WORLDS, CONFIG, tmp_path / "ids.json", tmp_path / "out")
     before = (tmp_path / "out" / "Styx.json").read_bytes()
     for item in resources["Terrain_017"]:
         item["object"] = "Renamed" + item["object"]
-    build_all(resources, plants, WORLDS, CONFIG, tmp_path / "ids.json", tmp_path / "out")
+    build_all(resources, plants, caves, WORLDS, CONFIG, tmp_path / "ids.json", tmp_path / "out")
     assert (tmp_path / "out" / "Styx.json").read_bytes() == before
 
 
-@pytest.mark.parametrize("which", [0, 1])
+@pytest.mark.parametrize("which", [0, 1, 2])
 @pytest.mark.parametrize("empty", [True, False])
 def test_missing_map_stops_before_anything_is_written(tmp_path, which, empty):
     data = inputs()
