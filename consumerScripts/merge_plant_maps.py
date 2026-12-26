@@ -12,10 +12,8 @@ from pathlib import Path
 from map_plants_common import (
     DEFAULT_MAX_CLUSTER_COUNT,
     DEFAULT_OUTPUT_DIR,
-    STATIC_MESH_GROUPS,
     build_datamaps_json,
-    cluster_positions,
-    dedupe_exact_positions,
+    cluster_world,
     find_data_root,
     load_partial_positions,
     load_world_configs,
@@ -84,32 +82,11 @@ def main() -> None:
     if not merged_positions:
         raise SystemExit("No partial raw-position files were found.")
 
-    dedupe_group_ids = set(STATIC_MESH_GROUPS.values())
     out_dir = Path(args.out_dir)
 
     for world in worlds:
-        grouped_positions = {
-            group_id: list(positions)
-            for group_id, positions in merged_positions.get(world.world_id, {}).items()
-        }
-        for group_id in dedupe_group_ids:
-            if group_id in grouped_positions:
-                grouped_positions[group_id] = dedupe_exact_positions(grouped_positions[group_id])
-
-        clustered: dict[str, list[tuple[float, float, int]]] = {}
-        min_x, min_y, max_x, max_y = world.bounds
-        for group_id in sorted(grouped_positions):
-            clusters = cluster_positions(
-                grouped_positions[group_id],
-                min_x,
-                min_y,
-                max_x,
-                max_y,
-                threshold=args.threshold,
-                max_cluster_count=args.max_cluster_count,
-            )
-            if clusters:
-                clustered[group_id] = clusters
+        grouped_positions = merged_positions.get(world.world_id, {})
+        clustered = cluster_world(world, grouped_positions, args.threshold, args.max_cluster_count)
 
         output_path = out_dir / f"{world.output_stem}Plants.json"
         write_datamaps_json(output_path, build_datamaps_json(world, clustered))

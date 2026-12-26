@@ -1039,6 +1039,28 @@ def cluster_positions(
     return result
 
 
+def cluster_world(
+    world: WorldConfig,
+    grouped: dict[str, list[tuple[float, float, float]]],
+    threshold: float | None = None,
+    max_cluster_count: int = DEFAULT_MAX_CLUSTER_COUNT,
+) -> dict[str, list[tuple[float, float, int]]]:
+    """Group a map's plant positions into markers. Positions that several paks contain count once."""
+    clustered: dict[str, list[tuple[float, float, int]]] = {}
+    for group_id, positions in sorted(grouped.items()):
+        if group_id in STATIC_MESH_GROUPS.values():
+            positions = dedupe_exact_positions(positions)
+        clusters = cluster_positions(
+            list(positions),
+            *world.bounds,
+            threshold=threshold,
+            max_cluster_count=max_cluster_count,
+        )
+        if clusters:
+            clustered[group_id] = clusters
+    return clustered
+
+
 def build_datamaps_json(
     world: WorldConfig,
     clustered: dict[str, list[tuple[float, float, int]]],
