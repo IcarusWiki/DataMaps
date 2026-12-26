@@ -91,3 +91,19 @@ def seed_ids(items: list[dict], wiki_markers: dict[str, list[dict]], config: dic
 
     unmatched = sorted(marker_id for _, marker_id in left)
     return assign_ids(items, {"ids": ids, "retired": unmatched}, config), unmatched
+
+
+def add_group_ids(
+    known: dict, items: list[dict], wiki_markers: list[dict], group: str, config: dict,
+) -> tuple[dict, list[str]]:
+    """Take over the wiki's IDs for one more group. Also return the wiki IDs that no object matches."""
+    added, unmatched = seed_ids(items, {group: wiki_markers}, config)
+    if twice := sorted(added["ids"].keys() & known["ids"].keys()):
+        raise ValueError(f"These objects have an ID already: {', '.join(twice[:5])}")
+    taken = set(known["ids"].values()) | set(known["retired"])
+    if used := sorted(taken & {*added["ids"].values(), *added["retired"]}):
+        raise ValueError(f"These IDs are used already: {', '.join(used)}")
+    return {
+        "ids": dict(sorted({**known["ids"], **added["ids"]}.items())),
+        "retired": sorted([*known["retired"], *added["retired"]]),
+    }, unmatched

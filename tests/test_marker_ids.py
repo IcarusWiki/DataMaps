@@ -1,6 +1,8 @@
+import pytest
+
 from conftest import EXAMPLE_CONFIG
 
-from marker_ids import assign_ids, seed_ids
+from marker_ids import add_group_ids, assign_ids, seed_ids
 from resource_objects import load_config
 
 CONFIG = load_config(EXAMPLE_CONFIG)
@@ -112,3 +114,22 @@ def test_moved_cave_keeps_its_id():
 def test_renamed_cave_at_the_same_place_keeps_its_id():
     known = {"ids": {"Red/A": "R-7"}, "retired": []}
     assert assign_ids([cave("B", x=5.0)], known, CONFIG, {"Caves": [marker("R-7", 5.0)]})["ids"] == {"Red/B": "R-7"}
+
+
+def test_adding_a_group_keeps_all_other_ids():
+    known = {"ids": {"Vein": "DOV-4"}, "retired": ["DOV-1"]}
+    result, left = add_group_ids(known, [cave("A", 5.0), cave("B", 900.0)], [marker("R-3", 5.03), marker("B-6", 5000.0)], "Caves", CONFIG)
+    assert result == {"ids": {"Red/A": "R-3", "Red/B": "R-4", "Vein": "DOV-4"}, "retired": ["B-6", "DOV-1"]}
+    assert left == ["B-6"]
+    assert known == {"ids": {"Vein": "DOV-4"}, "retired": ["DOV-1"]}
+
+
+def test_adding_a_group_twice_stops():
+    known, _ = add_group_ids({"ids": {}, "retired": []}, [cave("A")], [marker("R-3")], "Caves", CONFIG)
+    with pytest.raises(ValueError, match="Red/A"):
+        add_group_ids(known, [cave("A")], [marker("R-3")], "Caves", CONFIG)
+
+
+def test_added_id_that_another_group_has_stops():
+    with pytest.raises(ValueError, match="R-3"):
+        add_group_ids({"ids": {"Vein": "R-3"}, "retired": []}, [cave("A")], [marker("R-3")], "Caves", CONFIG)
